@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 Backup for Odoo 16–20 | Tamadoo</title>
+<meta name="description" content="S3 backup: send your scheduled auto backup of the database to Amazon S3 or any S3-compatible storage (Cloudflare R2, Wasabi, Backblaze B2, MinIO) with…">
+<link rel="canonical" href="https://tamadoo-odoo.github.io/modules/tamadoo_db_backup_s3/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tamadoo Odoo Apps">
+<meta property="og:title" content="S3 Backup for Odoo 16–20 | Tamadoo">
+<meta property="og:description" content="S3 backup: send your scheduled auto backup of the database to Amazon S3 or any S3-compatible storage (Cloudflare R2, Wasabi, Backblaze B2, MinIO) with…">
+<meta property="og:url" content="https://tamadoo-odoo.github.io/modules/tamadoo_db_backup_s3/">
+<meta property="og:image" content="https://tamadoo-odoo.github.io/assets/tamadoo_db_backup_s3/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#714b67">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "S3 Backup - Database Backup to Amazon S3, Cloudflare R2, Wasabi, Backblaze B2, MinIO", "description": "S3 backup: send your scheduled auto backup of the database to Amazon S3 or any S3-compatible storage (Cloudflare R2, Wasabi, Backblaze B2, MinIO) with retention. Add-on for Database Backup.", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Productivity & Tools", "operatingSystem": "Odoo 16.0, 17.0, 18.0, 19.0, 20.0", "softwareVersion": "20.0.1.0.0", "url": "https://tamadoo-odoo.github.io/modules/tamadoo_db_backup_s3/", "image": "https://tamadoo-odoo.github.io/assets/tamadoo_db_backup_s3/banner.jpg", "author": {"@type": "Organization", "name": "Tamadoo", "email": "tama.odoo@gmail.com"}, "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://apps.odoo.com/apps/modules/20.0/tamadoo_db_backup_s3"}}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="../../"><img class="logo" src="../../assets/favicon.svg" width="32" height="32" alt="">Tamadoo <span class="brand-sub">Odoo Apps</span></a><nav aria-label="Categories"><details class="menu"><summary>Categories</summary><ul><li><a href="../../category/pos/">Point of Sale</a></li><li><a href="../../category/sales/">Sales, CRM &amp; Purchase</a></li><li><a href="../../category/inventory/">Inventory &amp; Manufacturing</a></li><li><a href="../../category/accounting/">Accounting &amp; Finance</a></li><li><a href="../../category/hr/">HR &amp; Payroll</a></li><li><a href="../../category/website/">Website &amp; eCommerce</a></li><li><a href="../../category/tools/">Productivity &amp; Tools</a></li></ul></details></nav></div></header>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../../category/tools/">Productivity &amp; Tools</a> &rsaquo; <span>S3 Backup</span></nav><article class="module"><header class="module-head"><div class="module-intro"><h1>S3 Backup - Database Backup to Amazon S3, Cloudflare R2, Wasabi, Backblaze B2, MinIO</h1><p class="lead">S3 backup: send your scheduled auto backup of the database to Amazon S3 or any S3-compatible storage (Cloudflare R2, Wasabi, Backblaze B2, MinIO) with retention. Add-on for Database Backup.</p><dl class="facts"><div><dt>Price</dt><dd class="price-big">$29</dd></div><div><dt>Odoo versions</dt><dd><ul class="chips"><li>16.0</li><li>17.0</li><li>18.0</li><li>19.0</li><li>20.0</li></ul></dd></div><div class="wide"><dt>Technical name</dt><dd><code>tamadoo_db_backup_s3</code></dd></div><div><dt>License</dt><dd>OPL-1</dd></div></dl><div class="store-buttons"><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/20.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 20.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/19.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 19.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/18.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 18.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/17.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 17.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/16.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 16.0</small></a></div></div><img class="banner" src="../../assets/tamadoo_db_backup_s3/banner.jpg" alt="S3 Backup banner" width="560" height="280"></header><section class="desc" aria-label="Module description"><p class="note">Text and screenshots below are from the Odoo 20.0 version of this module.</p><div>
+  <div>
+    
+    <p>
+      Send your scheduled Odoo backups to <strong>any S3 bucket</strong> — off-site, with automatic retention.
+    </p>
+    
+  </div>
+
+  <div>
+    <h2>What it does</h2>
+    <p>
+      Adds <strong>S3 / S3-Compatible</strong> as a destination for the free
+      <em>Tamadoo Database Backup</em> engine. Every scheduled (or manual) backup is
+      uploaded to your bucket, and old backups in the bucket are pruned with the same
+      retention policy as the local backups.
+    </p>
+    <ul>
+      <li>Works with <strong>Amazon S3</strong>, <strong>Cloudflare R2</strong>, <strong>Wasabi</strong>,
+          <strong>Backblaze B2</strong>, <strong>MinIO</strong>, DigitalOcean Spaces and any other S3-compatible storage.</li>
+      <li>Retention in the bucket: keep N days of backups plus the latest backup of each of the last M months.</li>
+      <li><strong>Multipart upload</strong> for large databases (above 100 MB), streamed from disk in 64 MB parts.</li>
+      <li><strong>Test Connection</strong> and <strong>Refresh Bucket List</strong> right on the form.</li>
+      <li>Clear error messages for a wrong key, a wrong region or a missing bucket; failure e-mail from the backup engine.</li>
+      <li>Optional folder (prefix) inside the bucket, path-style or virtual-hosted addressing.</li>
+      <li>Secret key shown masked and readable by administrators only.</li>
+      <li>No extra Python packages to install: no boto3.</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>How it looks</h2>
+    <p>The S3 settings on the backup form, after <em>Test Connection</em>:</p>
+    <img src="../../assets/tamadoo_db_backup_s3/v20_01_config.webp" alt="S3 backup configuration form in Odoo 20" width="1368" height="912" loading="lazy" decoding="async">
+    <p>After a successful backup: status, last file and the backups now in the bucket:</p>
+    <img src="../../assets/tamadoo_db_backup_s3/v20_02_backup_in_bucket.webp" alt="Backup record after a successful upload to S3" width="1336" height="940" loading="lazy" decoding="async">
+    <p>The same files seen in the bucket (here a MinIO server):</p>
+    <img src="../../assets/tamadoo_db_backup_s3/v20_03_minio_bucket.webp" alt="Backup files in the S3 bucket" width="1055" height="300" loading="lazy" decoding="async">
+  </div>
+
+  <div>
+    <h2>Step by step setup in Odoo 20</h2>
+    <ol>
+      <li><strong>Create a bucket and a key</strong> at your provider. The key needs
+          <em>list</em>, <em>read</em>, <em>write</em> and <em>delete</em> rights on that bucket
+          (Amazon S3: an IAM user with <code>s3:ListBucket</code>, <code>s3:PutObject</code>,
+          <code>s3:GetObject</code>, <code>s3:DeleteObject</code>; Cloudflare R2: an
+          <em>Object Read &amp; Write</em> API token).</li>
+      <li><strong>Install</strong> this module from <strong>Apps</strong> (the free <em>Tamadoo Database Backup</em> engine installs with it).</li>
+      <li>Open <strong>Backups → Database Backups → New</strong>, give it a <strong>Name</strong> and set
+          <strong>Store To = S3 / S3-Compatible</strong>. The <em>S3 Storage</em> section appears.</li>
+      <li>Fill in <strong>Endpoint URL</strong> (empty for Amazon S3, see the table below), <strong>Region</strong>,
+          <strong>Bucket</strong>, an optional <strong>Folder (Prefix)</strong>, the <strong>Access Key ID</strong> and the
+          <strong>Secret Access Key</strong>.</li>
+      <li>Click <strong>Test Connection</strong>: it shows <em>Connection OK</em> and the number of backups already in the folder.</li>
+      <li>Click <strong>Back Up Now</strong>. The file appears under <em>Existing Backups</em> and in your bucket.</li>
+      <li>Set <strong>Frequency</strong>, <strong>Keep Daily</strong>, <strong>Keep Monthly</strong> and a
+          <strong>Notify On Failure</strong> e-mail. The scheduled action uploads and prunes from now on.</li>
+    </ol>
+  </div>
+
+  <div>
+    <h2>Endpoint and region per provider</h2>
+    <div class="table-wrap"><table>
+      <tr>
+        <th>Provider</th>
+        <th>Endpoint URL</th>
+        <th>Region</th>
+      </tr>
+      <tr><td>Amazon S3</td>
+          <td>(empty)</td>
+          <td>bucket region, e.g. <code>eu-central-1</code></td></tr>
+      <tr><td>Cloudflare R2</td>
+          <td><code>https://&lt;account-id&gt;.r2.cloudflarestorage.com</code></td>
+          <td><code>auto</code></td></tr>
+      <tr><td>Wasabi</td>
+          <td><code>https://s3.&lt;region&gt;.wasabisys.com</code></td>
+          <td>e.g. <code>eu-central-1</code></td></tr>
+      <tr><td>Backblaze B2</td>
+          <td><code>https://s3.&lt;region&gt;.backblazeb2.com</code></td>
+          <td>e.g. <code>us-west-004</code></td></tr>
+      <tr><td>MinIO (self-hosted)</td>
+          <td><code>https://minio.example.com</code> (API port, usually 9000)</td>
+          <td><code>us-east-1</code> unless you changed it</td></tr>
+      <tr><td>DigitalOcean Spaces</td>
+          <td><code>https://&lt;region&gt;.digitaloceanspaces.com</code></td>
+          <td>e.g. <code>sgp1</code></td></tr>
+    </table></div>
+    <p>Keep <strong>Addressing = Path style</strong> unless your provider asks for virtual-hosted URLs.</p>
+  </div>
+
+  <div>
+    <h2>Troubleshooting</h2>
+    <div class="table-wrap"><table>
+      <tr>
+        <th>Message</th>
+        <th>Fix</th>
+      </tr>
+      <tr><td>S3 refused the credentials (InvalidAccessKeyId / SignatureDoesNotMatch / AccessDenied)</td>
+          <td>Copy the Access Key ID and Secret Access Key again (no spaces); check the key's rights on the bucket.</td></tr>
+      <tr><td>Wrong region for bucket</td>
+          <td>Enter the region the bucket was created in (<code>auto</code> for R2).</td></tr>
+      <tr><td>Bucket does not exist at this endpoint</td>
+          <td>Check the bucket name and the Endpoint URL.</td></tr>
+      <tr><td>The server clock is off</td>
+          <td>S3 rejects requests from a clock more than 15 minutes wrong: enable NTP on the Odoo server.</td></tr>
+      <tr><td>Cannot reach the S3 endpoint</td>
+          <td>Check the URL, the port and that the Odoo server can reach it (firewall, proxy).</td></tr>
+    </table></div>
+  </div>
+
+  <div>
+    <h2>Requirements</h2>
+    <ul>
+      <li>Odoo 20 — Community or Enterprise, on-premise or Odoo.sh.</li>
+      <li><strong>Tamadoo Database Backup</strong> (<code>tamadoo_database_backup</code>, free) — the backup engine.</li>
+      <li>A bucket and an access key at any S3-compatible provider.</li>
+      <li>Enough free disk space in the server's temp folder for one backup file (it is written there, uploaded, then removed).</li>
+    </ul>
+  </div>
+
+  <div>
+    <p>Tamadoo · tama.odoo@gmail.com</p>
+  </div>
+</div></section><section class="cta"><h2>Get S3 Backup</h2><div class="store-buttons"><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/20.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 20.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/19.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 19.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/18.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 18.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/17.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 17.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/16.0/tamadoo_db_backup_s3" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 16.0</small></a></div><p>Questions before buying? Write to <a href="mailto:tama.odoo@gmail.com">tama.odoo@gmail.com</a>.</p></section></article><section class="related"><h2>More Productivity &amp; Tools apps</h2><ul class="cards"><li class="card" data-cat="tools" data-free="0" data-q="approval workflow - multi level approval on any model dynamic approval workflow on any model without code: multi level approval with conditions, approvers per level, hidden buttons, field locking and signatures. tamadoo_approval_engine productivity &amp; tools"><a href="../../modules/tamadoo_approval_engine/"><img src="../../assets/tamadoo_approval_engine/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Approval Workflow - Multi Level Approval on Any Model</span><span class="card-sum">Dynamic approval workflow on any model without code: multi level approval with conditions, approvers per level, hidden buttons, field locking and signatures.</span><span class="card-meta"><span class="price ">$69</span><span class="vers">Odoo 17–20</span></span></span></a></li><li class="card" data-cat="tools" data-free="0" data-q="company wiki and knowledge base - pages with revisions knowledge base and company wiki in odoo: pages with revision history, readable diff and restore, read in a clean docs site by employees, portal users or anyone. tamadoo_knowledge_docs productivity &amp; tools"><a href="../../modules/tamadoo_knowledge_docs/"><img src="../../assets/tamadoo_knowledge_docs/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Company Wiki and Knowledge Base - Pages with Revisions</span><span class="card-sum">Knowledge base and company wiki in Odoo: pages with revision history, readable diff and restore, read in a clean docs site by employees, portal users or anyone.</span><span class="card-meta"><span class="price ">$49</span><span class="vers">Odoo 17–20</span></span></span></a></li><li class="card" data-cat="tools" data-free="1" data-q="database backup - auto backup on schedule with retention automatic database backup on a schedule: keeps the last daily and monthly backups, e-mail on failure, storage add-ons for a local folder or google drive. tamadoo_database_backup productivity &amp; tools"><a href="../../modules/tamadoo_database_backup/"><img src="../../assets/tamadoo_database_backup/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Database Backup - Auto Backup on Schedule with Retention</span><span class="card-sum">Automatic database backup on a schedule: keeps the last daily and monthly backups, e-mail on failure, storage add-ons for a local folder or Google Drive.</span><span class="card-meta"><span class="price free">Free</span><span class="vers">Odoo 16–20</span></span></span></a></li><li class="card" data-cat="tools" data-free="0" data-q="direct print - silent print with qz tray direct print of any report (pdf, zpl, esc/pos) to a local printer without the download or print dialog: printer per report, user and workstation, via qz tray. tamadoo_silent_print productivity &amp; tools"><a href="../../modules/tamadoo_silent_print/"><img src="../../assets/tamadoo_silent_print/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Direct Print - Silent Print with QZ Tray</span><span class="card-sum">Direct print of any report (PDF, ZPL, ESC/POS) to a local printer without the download or print dialog: printer per report, user and workstation, via QZ Tray.</span><span class="card-meta"><span class="price ">$39</span><span class="vers">Odoo 17–20</span></span></span></a></li></ul><p><a href="../../category/tools/">All Productivity &amp; Tools apps &rarr;</a></p></section></div>
+</main>
+<footer class="site-footer"><div class="wrap"><p><strong>Tamadoo</strong> &middot; Odoo add-ons made in Indonesia &middot; Odoo 16&ndash;20</p><p>Questions or a custom change? <a href="mailto:tama.odoo@gmail.com">tama.odoo@gmail.com</a> &middot; Demo videos: <a href="https://www.youtube.com/@tamadoo-odoo" rel="noopener">YouTube</a></p><p class="fine">All modules are sold and downloaded on the official <a href="https://apps.odoo.com/apps/modules/browse?author=Tamadoo" rel="noopener">Odoo Apps Store</a>. Odoo is a trademark of Odoo S.A.; this site is not affiliated with Odoo S.A.</p></div></footer>
+</body>
+</html>
