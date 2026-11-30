@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFTP Backup for Odoo 16–20 | Tamadoo</title>
+<meta name="description" content="SFTP backup: send your scheduled auto backup of the database to your own SFTP, FTP or FTPS server (NAS, VPS, hosting) with retention. Add-on for Database…">
+<link rel="canonical" href="https://tamadoo-odoo.github.io/modules/tamadoo_db_backup_sftp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tamadoo Odoo Apps">
+<meta property="og:title" content="SFTP Backup for Odoo 16–20 | Tamadoo">
+<meta property="og:description" content="SFTP backup: send your scheduled auto backup of the database to your own SFTP, FTP or FTPS server (NAS, VPS, hosting) with retention. Add-on for Database…">
+<meta property="og:url" content="https://tamadoo-odoo.github.io/modules/tamadoo_db_backup_sftp/">
+<meta property="og:image" content="https://tamadoo-odoo.github.io/assets/tamadoo_db_backup_sftp/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#714b67">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SFTP Backup - Database Backup to SFTP, FTP and FTPS Server", "description": "SFTP backup: send your scheduled auto backup of the database to your own SFTP, FTP or FTPS server (NAS, VPS, hosting) with retention. Add-on for Database Backup.", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Productivity & Tools", "operatingSystem": "Odoo 16.0, 17.0, 18.0, 19.0, 20.0", "softwareVersion": "20.0.1.0.0", "url": "https://tamadoo-odoo.github.io/modules/tamadoo_db_backup_sftp/", "image": "https://tamadoo-odoo.github.io/assets/tamadoo_db_backup_sftp/banner.jpg", "author": {"@type": "Organization", "name": "Tamadoo", "email": "tama.odoo@gmail.com"}, "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://apps.odoo.com/apps/modules/20.0/tamadoo_db_backup_sftp"}}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="../../"><img class="logo" src="../../assets/favicon.svg" width="32" height="32" alt="">Tamadoo <span class="brand-sub">Odoo Apps</span></a><nav aria-label="Categories"><details class="menu"><summary>Categories</summary><ul><li><a href="../../category/pos/">Point of Sale</a></li><li><a href="../../category/sales/">Sales, CRM &amp; Purchase</a></li><li><a href="../../category/inventory/">Inventory &amp; Manufacturing</a></li><li><a href="../../category/accounting/">Accounting &amp; Finance</a></li><li><a href="../../category/hr/">HR &amp; Payroll</a></li><li><a href="../../category/website/">Website &amp; eCommerce</a></li><li><a href="../../category/tools/">Productivity &amp; Tools</a></li></ul></details></nav></div></header>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../../category/tools/">Productivity &amp; Tools</a> &rsaquo; <span>SFTP Backup</span></nav><article class="module"><header class="module-head"><div class="module-intro"><h1>SFTP Backup - Database Backup to SFTP, FTP and FTPS Server</h1><p class="lead">SFTP backup: send your scheduled auto backup of the database to your own SFTP, FTP or FTPS server (NAS, VPS, hosting) with retention. Add-on for Database Backup.</p><dl class="facts"><div><dt>Price</dt><dd class="price-big">$29</dd></div><div><dt>Odoo versions</dt><dd><ul class="chips"><li>16.0</li><li>17.0</li><li>18.0</li><li>19.0</li><li>20.0</li></ul></dd></div><div class="wide"><dt>Technical name</dt><dd><code>tamadoo_db_backup_sftp</code></dd></div><div><dt>License</dt><dd>OPL-1</dd></div></dl><div class="store-buttons"><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/20.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 20.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/19.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 19.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/18.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 18.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/17.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 17.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/16.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 16.0</small></a></div></div><img class="banner" src="../../assets/tamadoo_db_backup_sftp/banner.jpg" alt="SFTP Backup banner" width="560" height="280"></header><section class="desc" aria-label="Module description"><p class="note">Text and screenshots below are from the Odoo 20.0 version of this module.</p><div>
+  <div>
+    
+    <p>
+      Send your scheduled Odoo backups to <strong>your own server</strong> (NAS, VPS, hosting) — off-site, with automatic retention.
+    </p>
+    
+  </div>
+
+  <div>
+    <h2>What it does</h2>
+    <p>
+      Adds <strong>SFTP / FTP / FTPS Server</strong> as a destination for the free
+      <em>Tamadoo Database Backup</em> engine. Every scheduled (or manual) backup is
+      uploaded to a folder on your server, and old backups in that folder are pruned with the
+      same retention policy as the local backups.
+    </p>
+    <ul>
+      <li><strong>SFTP</strong> (SSH) with a password or a <strong>private key</strong> (Ed25519, ECDSA, RSA, with or without passphrase).</li>
+      <li><strong>Host key check</strong>: the server fingerprint is recorded on the first connection, a changed key is refused (no upload to an impostor).</li>
+      <li><strong>FTP</strong> and <strong>FTPS</strong> (explicit TLS) with passive mode and TLS session reuse, so it works with vsftpd, ProFTPD, Pure-FTPd, FileZilla Server and NAS boxes.</li>
+      <li>Upload <strong>streamed from disk</strong> to a temporary <code>.part</code> name and renamed when complete: an interrupted transfer never looks like a backup.</li>
+      <li>Retention on the server: keep N days of backups plus the latest backup of each of the last M months. Only files named <code>&lt;database&gt;_YYYYMMDD_HHMMSS.zip</code> or <code>.dump</code> in the configured folder are ever deleted.</li>
+      <li><strong>Test Connection</strong> (login, folder, write and delete rights) and <strong>Refresh Remote List</strong> right on the form.</li>
+      <li>Clear error messages: login refused, host unreachable, folder missing, no permission, host key changed, TLS problem. Failure e-mail from the backup engine.</li>
+      <li>Password, private key and passphrase readable by administrators only, password shown masked.</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>How it looks</h2>
+    <p>The SFTP settings on the backup form, after <em>Test Connection</em> (host key recorded):</p>
+    <img src="../../assets/tamadoo_db_backup_sftp/v20_01_config.webp" alt="SFTP backup configuration form in Odoo 20" width="1368" height="912" loading="lazy" decoding="async">
+    <p>After the backups ran: status, last file and the backups now on the server:</p>
+    <img src="../../assets/tamadoo_db_backup_sftp/v20_02_backup_on_server.webp" alt="Backup record with the backups stored on the SFTP server" width="1336" height="1004" loading="lazy" decoding="async">
+  </div>
+
+  <div>
+    <h2>Step by step setup in Odoo 20</h2>
+    <ol>
+      <li><strong>Prepare the server</strong>: a user that may log in by SFTP, FTP or FTPS and an <strong>existing folder</strong>
+          where that user may list, write, rename and delete files (for example <code>/srv/backups/odoo</code>).</li>
+      <li><strong>SFTP only</strong>: make sure the Python package <code>paramiko</code> is installed on the Odoo server
+          (<code>pip install paramiko</code>, then restart Odoo). FTP and FTPS need nothing extra.</li>
+      <li><strong>Install</strong> this module from <strong>Apps</strong> (the free <em>Tamadoo Database Backup</em> engine installs with it).</li>
+      <li>Open <strong>Backups → Database Backups → New</strong>, give it a <strong>Name</strong> and set
+          <strong>Store To = SFTP / FTP / FTPS Server</strong>. The <em>SFTP / FTP Server</em> section appears.</li>
+      <li>Pick the <strong>Protocol</strong>, fill in <strong>Host</strong>, <strong>Port</strong> (22 for SFTP, 21 for FTP and FTPS),
+          <strong>Remote Folder</strong>, <strong>Username</strong> and the <strong>Password</strong>, or for SFTP paste a
+          <strong>Private Key</strong> and its <strong>Key Passphrase</strong>.</li>
+      <li>Click <strong>Test Connection</strong>: it shows <em>Connection OK</em>, checks that the folder is writable and, for SFTP,
+          records the <strong>Host Key Fingerprint</strong>. Compare it with the one of your server if you can.</li>
+      <li>Click <strong>Back Up Now</strong>. The file appears under <em>Existing Backups</em> and in the folder on your server.</li>
+      <li>Set <strong>Frequency</strong>, <strong>Keep Daily</strong>, <strong>Keep Monthly</strong> and a
+          <strong>Notify On Failure</strong> e-mail. The scheduled action uploads and prunes from now on.</li>
+    </ol>
+  </div>
+
+  <div>
+    <h2>Which protocol for which server</h2>
+    <div class="table-wrap"><table>
+      <tr>
+        <th>Server</th>
+        <th>Protocol / Port</th>
+        <th>Notes</th>
+      </tr>
+      <tr><td>Linux VPS or dedicated server</td>
+          <td>SFTP, 22</td>
+          <td>Uses the SSH server already there. A dedicated user with a private key is best.</td></tr>
+      <tr><td>Synology / QNAP / TrueNAS</td>
+          <td>SFTP, 22 (or FTPS, 21)</td>
+          <td>Enable SFTP (or FTP with TLS) in the NAS file services and give the user rights on a shared folder.</td></tr>
+      <tr><td>Hetzner Storage Box</td>
+          <td>SFTP, 23 (or 22)</td>
+          <td>Turn on SSH support for the box; the folder is relative to the box root, e.g. <code>backups</code>.</td></tr>
+      <tr><td>cPanel / Plesk web hosting</td>
+          <td>FTPS, 21</td>
+          <td>Create an FTP account limited to one folder. Keep <em>Verify TLS Certificate</em> on.</td></tr>
+      <tr><td>Plain FTP server on a private network</td>
+          <td>FTP, 21</td>
+          <td>Unencrypted: the password and the backup travel in clear text. Use it only on a trusted LAN or VPN.</td></tr>
+    </table></div>
+    <p>Keep <strong>Passive Mode</strong> on for FTP and FTPS unless your server asks for active mode.</p>
+  </div>
+
+  <div>
+    <h2>Troubleshooting</h2>
+    <div class="table-wrap"><table>
+      <tr>
+        <th>Message</th>
+        <th>Fix</th>
+      </tr>
+      <tr><td>The server refused the login</td>
+          <td>Check the Username and the Password. For a private key: its public key must be in <code>~/.ssh/authorized_keys</code> of that user.</td></tr>
+      <tr><td>Cannot reach host:port</td>
+          <td>Check the Host and the Port, that the service runs and that the firewall lets the Odoo server in.</td></tr>
+      <tr><td>The remote folder does not exist</td>
+          <td>Create the folder on the server, or correct the Remote Folder (absolute <code>/srv/backups</code> or relative to the login folder).</td></tr>
+      <tr><td>No permission in the remote folder</td>
+          <td>Give the user list, write, rename and delete rights on that folder.</td></tr>
+      <tr><td>HOST KEY CHANGED</td>
+          <td>The server presents another key than the one recorded. If you reinstalled or moved the server, clear <em>Host Key Fingerprint</em> and test again; otherwise investigate before sending any backup.</td></tr>
+      <tr><td>Private key problem</td>
+          <td>Paste the whole key including the BEGIN / END lines, and the right passphrase. Ed25519, ECDSA and RSA keys are supported.</td></tr>
+      <tr><td>TLS error</td>
+          <td>The server must support explicit FTPS (AUTH TLS). For a self-signed certificate on your own server, untick <em>Verify TLS Certificate</em>.</td></tr>
+      <tr><td>SFTP needs the Python package "paramiko"</td>
+          <td>Run <code>pip install paramiko</code> in the Python environment of Odoo and restart it (on Odoo.sh: add <code>paramiko</code> to <code>requirements.txt</code>).</td></tr>
+    </table></div>
+  </div>
+
+  <div>
+    <h2>Requirements</h2>
+    <ul>
+      <li>Odoo 20 — Community or Enterprise, on-premise or Odoo.sh.</li>
+      <li><strong>Tamadoo Database Backup</strong> (<code>tamadoo_database_backup</code>, free) — the backup engine.</li>
+      <li>An SFTP, FTP or FTPS server reachable from the Odoo server.</li>
+      <li>For SFTP: the Python package <code>paramiko</code>. FTP and FTPS use only the Python standard library.</li>
+      <li>Enough free disk space in the server's temp folder for one backup file (it is written there, uploaded, then removed).</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>Works well with</h2>
+    <p>Other Tamadoo backup apps for Odoo 20.0 that pair well with this one:</p>
+    <ul>
+      <li><a href="https://apps.odoo.com/apps/modules/20.0/tamadoo_db_backup_s3" rel="nofollow noopener">S3 Backup - Database Backup to Amazon S3, Cloudflare R2, Wasabi, Backblaze B2, MinIO</a>: also send each backup to Amazon S3 or any S3-compatible storage, with retention in the bucket.</li>
+      <li><a href="https://apps.odoo.com/apps/modules/20.0/tamadoo_db_backup_gdrive" rel="nofollow noopener">Google Drive Backup - Database Backup to Your Drive</a>: keep a second copy of each backup in your own Google Drive.</li>
+    </ul>
+  </div>
+
+  <div>
+    <p>Tamadoo · tama.odoo@gmail.com</p>
+  </div>
+</div></section><section class="cta"><h2>Get SFTP Backup</h2><div class="store-buttons"><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/20.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 20.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/19.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 19.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/18.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 18.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/17.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 17.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/16.0/tamadoo_db_backup_sftp" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 16.0</small></a></div><p>Questions before buying? Write to <a href="mailto:tama.odoo@gmail.com">tama.odoo@gmail.com</a>.</p></section></article><section class="related"><h2>More Productivity &amp; Tools apps</h2><ul class="cards"><li class="card" data-cat="tools" data-free="0" data-q="approval workflow - multi level approval on any model dynamic approval workflow on any model without code: multi level approval with conditions, approvers per level, hidden buttons, field locking and signatures. tamadoo_approval_engine productivity &amp; tools"><a href="../../modules/tamadoo_approval_engine/"><img src="../../assets/tamadoo_approval_engine/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Approval Workflow - Multi Level Approval on Any Model</span><span class="card-sum">Dynamic approval workflow on any model without code: multi level approval with conditions, approvers per level, hidden buttons, field locking and signatures.</span><span class="card-meta"><span class="price ">$69</span><span class="vers">Odoo 17–20</span></span></span></a></li><li class="card" data-cat="tools" data-free="0" data-q="company wiki and knowledge base - pages with revisions knowledge base and company wiki in odoo: pages with revision history, readable diff and restore, read in a clean docs site by employees, portal users or anyone. tamadoo_knowledge_docs productivity &amp; tools"><a href="../../modules/tamadoo_knowledge_docs/"><img src="../../assets/tamadoo_knowledge_docs/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Company Wiki and Knowledge Base - Pages with Revisions</span><span class="card-sum">Knowledge base and company wiki in Odoo: pages with revision history, readable diff and restore, read in a clean docs site by employees, portal users or anyone.</span><span class="card-meta"><span class="price ">$49</span><span class="vers">Odoo 17–20</span></span></span></a></li><li class="card" data-cat="tools" data-free="1" data-q="database backup - auto backup on schedule with retention automatic database backup on a schedule: keeps the last daily and monthly backups, e-mail on failure, storage add-ons for a local folder or google drive. tamadoo_database_backup productivity &amp; tools"><a href="../../modules/tamadoo_database_backup/"><img src="../../assets/tamadoo_database_backup/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Database Backup - Auto Backup on Schedule with Retention</span><span class="card-sum">Automatic database backup on a schedule: keeps the last daily and monthly backups, e-mail on failure, storage add-ons for a local folder or Google Drive.</span><span class="card-meta"><span class="price free">Free</span><span class="vers">Odoo 16–20</span></span></span></a></li><li class="card" data-cat="tools" data-free="0" data-q="direct print - silent print with qz tray direct print of any report (pdf, zpl, esc/pos) to a local printer without the download or print dialog: printer per report, user and workstation, via qz tray. tamadoo_silent_print productivity &amp; tools"><a href="../../modules/tamadoo_silent_print/"><img src="../../assets/tamadoo_silent_print/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Direct Print - Silent Print with QZ Tray</span><span class="card-sum">Direct print of any report (PDF, ZPL, ESC/POS) to a local printer without the download or print dialog: printer per report, user and workstation, via QZ Tray.</span><span class="card-meta"><span class="price ">$39</span><span class="vers">Odoo 17–20</span></span></span></a></li></ul><p><a href="../../category/tools/">All Productivity &amp; Tools apps &rarr;</a></p></section></div>
+</main>
+<footer class="site-footer"><div class="wrap"><p><strong>Tamadoo</strong> &middot; Odoo add-ons made in Indonesia &middot; Odoo 16&ndash;20</p><p>Questions or a custom change? <a href="mailto:tama.odoo@gmail.com">tama.odoo@gmail.com</a> &middot; Demo videos: <a href="https://www.youtube.com/@tamadoo-odoo" rel="noopener">YouTube</a></p><p class="fine">All modules are sold and downloaded on the official <a href="https://apps.odoo.com/apps/modules/browse?author=Tamadoo" rel="noopener">Odoo Apps Store</a>. Odoo is a trademark of Odoo S.A.; this site is not affiliated with Odoo S.A.</p></div></footer>
+</body>
+</html>
