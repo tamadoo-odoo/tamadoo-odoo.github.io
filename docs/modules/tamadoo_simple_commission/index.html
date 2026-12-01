@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Sales Commission for Odoo 16–20 | Tamadoo</title>
+<meta name="description" content="Sales commission per salesperson: one commission percentage per salesperson, salesperson commission computed on posted customer invoices, credit notes…">
+<link rel="canonical" href="https://tamadoo-odoo.github.io/modules/tamadoo_simple_commission/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tamadoo Odoo Apps">
+<meta property="og:title" content="Simple Sales Commission for Odoo 16–20 | Tamadoo">
+<meta property="og:description" content="Sales commission per salesperson: one commission percentage per salesperson, salesperson commission computed on posted customer invoices, credit notes…">
+<meta property="og:url" content="https://tamadoo-odoo.github.io/modules/tamadoo_simple_commission/">
+<meta property="og:image" content="https://tamadoo-odoo.github.io/assets/tamadoo_simple_commission/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#714b67">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Simple Sales Commission - Commission per Salesperson", "description": "Sales commission per salesperson: one commission percentage per salesperson, salesperson commission computed on posted customer invoices, credit notes deducted, commission report by month.", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Sales, CRM & Purchase", "operatingSystem": "Odoo 16.0, 17.0, 18.0, 19.0, 20.0", "softwareVersion": "20.0.1.0.0", "url": "https://tamadoo-odoo.github.io/modules/tamadoo_simple_commission/", "image": "https://tamadoo-odoo.github.io/assets/tamadoo_simple_commission/banner.jpg", "author": {"@type": "Organization", "name": "Tamadoo", "email": "tama.odoo@gmail.com"}, "offers": {"@type": "Offer", "price": "0.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://apps.odoo.com/apps/modules/20.0/tamadoo_simple_commission"}}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="../../"><img class="logo" src="../../assets/favicon.svg" width="32" height="32" alt="">Tamadoo <span class="brand-sub">Odoo Apps</span></a><nav aria-label="Categories"><details class="menu"><summary>Categories</summary><ul><li><a href="../../category/pos/">Point of Sale</a></li><li><a href="../../category/sales/">Sales, CRM &amp; Purchase</a></li><li><a href="../../category/inventory/">Inventory &amp; Manufacturing</a></li><li><a href="../../category/accounting/">Accounting &amp; Finance</a></li><li><a href="../../category/hr/">HR &amp; Payroll</a></li><li><a href="../../category/website/">Website &amp; eCommerce</a></li><li><a href="../../category/tools/">Productivity &amp; Tools</a></li></ul></details></nav></div></header>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../../category/sales/">Sales, CRM &amp; Purchase</a> &rsaquo; <span>Simple Sales Commission</span></nav><article class="module"><header class="module-head"><div class="module-intro"><h1>Simple Sales Commission - Commission per Salesperson</h1><p class="lead">Sales commission per salesperson: one commission percentage per salesperson, salesperson commission computed on posted customer invoices, credit notes deducted, commission report by month.</p><dl class="facts"><div><dt>Price</dt><dd class="price-big">Free</dd></div><div><dt>Odoo versions</dt><dd><ul class="chips"><li>16.0</li><li>17.0</li><li>18.0</li><li>19.0</li><li>20.0</li></ul></dd></div><div class="wide"><dt>Technical name</dt><dd><code>tamadoo_simple_commission</code></dd></div><div><dt>License</dt><dd>LGPL-3</dd></div></dl><div class="store-buttons"><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/20.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 20.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/19.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 19.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/18.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 18.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/17.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 17.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/16.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 16.0</small></a></div></div><img class="banner" src="../../assets/tamadoo_simple_commission/banner.jpg" alt="Simple Sales Commission banner" width="560" height="280"></header><section class="desc" aria-label="Module description"><p class="note">Text and screenshots below are from the Odoo 20.0 version of this module.</p><div>
+  <div>
+    
+    <p>
+      One commission rate per salesperson · computed from posted customer invoices · free.
+    </p>
+    
+  </div>
+
+  <div>
+    <h2>What it does</h2>
+    <p>
+      The simplest way to pay your salespeople a sales commission in Odoo 20. Give each salesperson a
+      commission percentage; every time one of their customer invoices is posted, Odoo stores their
+      commission for it. No spreadsheet, no plans to set up.
+    </p>
+    <ul>
+      <li><strong>One rate per salesperson</strong>, plus a <strong>company default</strong> for everyone else.</li>
+      <li><strong>Commission = untaxed amount × rate</strong>, in company currency, for the salesperson of the invoice.</li>
+      <li><strong>Credit notes deducted</strong>: a credit note gives a negative commission, at the rate of the invoice it reverses.</li>
+      <li><strong>Reset to draft or cancelled</strong>: the invoice loses its commission; posting it again brings it back.</li>
+      <li><strong>Past commission never changes</strong> when you change a rate: each line keeps the rate it was earned at.</li>
+      <li><strong>Commissions report</strong> under Sales → Reporting: pivot, graph and list per salesperson and month, with <em>This Month</em> and <em>Last Month</em> filters.</li>
+      <li><strong>Private</strong>: salespeople see only their own commission (Sales → Orders → My Commissions); sales managers see everything.</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>How it looks</h2>
+    <h3>Commission per salesperson and month</h3>
+    <img src="../../assets/tamadoo_simple_commission/v20_03_pivot.webp" alt="Pivot" width="1368" height="820" loading="lazy" decoding="async">
+    <h3>A rate for each salesperson</h3>
+    <img src="../../assets/tamadoo_simple_commission/v20_01_rates.webp" alt="Rates" width="1368" height="820" loading="lazy" decoding="async">
+  </div>
+
+  <div>
+    <h2>Step by step</h2>
+    <h3>1. Install the app</h3>
+    <p>Install <strong>Simple Sales Commission</strong>. It needs the Sales and Invoicing apps, nothing else.</p>
+    <h3>2. Set a default rate (optional)</h3>
+    <p>As an administrator, open <strong>Sales → Configuration → Settings</strong>, go to <strong>Simple Commission</strong> and enter the <strong>Rate (%)</strong> that salespeople without a rate of their own earn. Click <strong>Save</strong>.</p>
+    <img src="../../assets/tamadoo_simple_commission/v20_02_settings.webp" alt="Settings" width="1368" height="820" loading="lazy" decoding="async">
+    <h3>3. Give your salespeople their rate</h3>
+    <p>As a sales manager, open <strong>Sales → Configuration → Commission Rates</strong>, click <strong>New</strong>, pick the <strong>Salesperson</strong> and type the <strong>Rate (%)</strong>. A rate of 0 means no commission for that person.</p>
+    <img src="../../assets/tamadoo_simple_commission/v20_01_rates-2.webp" alt="Rates" width="1368" height="820" loading="lazy" decoding="async">
+    <h3>4. Post customer invoices as usual</h3>
+    <p>When a customer invoice or credit note is posted, a commission line is created for the <strong>Salesperson</strong> of the invoice: untaxed amount × rate. Resetting the invoice to draft or cancelling it removes the line. Invoices posted before the app was installed are not counted.</p>
+    <h3>5. Check the commission per month</h3>
+    <p>Open <strong>Sales → Reporting → Commissions</strong>. The pivot shows each salesperson per month; switch to the graph or the list, or use the <strong>This Month</strong> and <strong>Last Month</strong> filters to see what to pay.</p>
+    <img src="../../assets/tamadoo_simple_commission/v20_03_pivot-2.webp" alt="Pivot" width="1368" height="820" loading="lazy" decoding="async">
+    <img src="../../assets/tamadoo_simple_commission/v20_04_graph.webp" alt="Graph" width="1368" height="820" loading="lazy" decoding="async">
+    <h3>6. Salespeople see their own commission</h3>
+    <p>A salesperson opens <strong>Sales → Orders → My Commissions</strong> and sees only their own lines. Credit notes show in red as negative commission.</p>
+    <img src="../../assets/tamadoo_simple_commission/v20_05_my_commissions.webp" alt="My commissions" width="1368" height="820" loading="lazy" decoding="async">
+  </div>
+
+  <div>
+    <h2>Need more? Commission Plans</h2>
+    <p>This free app pays one flat rate per salesperson. When you need more, our paid app
+      <a href="https://apps.odoo.com/apps/modules/20.0/tamadoo_sales_commission" rel="nofollow noopener">Commission Plans - Sales Commission with Tiers, Settlements and Vendor Bills</a> adds:</p>
+    <ul>
+      <li><strong>Commission plans</strong> per salesperson or per sales team.</li>
+      <li><strong>Rules by product or product category</strong>: a different rate for services, machines or anything else.</li>
+      <li><strong>Tiered rates</strong> on the amount achieved in the month, quarter or year, and a <strong>fixed amount per unit</strong>.</li>
+      <li><strong>Earned when invoiced or only when paid</strong>, chosen per plan.</li>
+      <li><strong>Manager approval</strong> of commission lines; approved lines are locked.</li>
+      <li><strong>Settlements per period with vendor bills</strong> (or payout records); paying the bill marks the commission paid.</li>
+      <li><strong>PDF commission statement</strong> per settlement, and analysis per team and product category.</li>
+    </ul>
+    <p><a href="https://apps.odoo.com/apps/modules/20.0/tamadoo_sales_commission" rel="nofollow noopener">See Commission Plans for Odoo 20.0 →</a></p>
+  </div>
+
+  <div>
+    <h2>Requirements</h2>
+    <ul>
+      <li>Odoo 20 — Community or Enterprise.</li>
+      <li>Sales and Invoicing apps.</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>Works well with</h2>
+    <p>Paid Tamadoo apps for Odoo 20.0 that pair well with this one:</p>
+    <ul>
+      <li><a href="https://apps.odoo.com/apps/modules/20.0/tamadoo_sales_target" rel="nofollow noopener">Category, Team and Salesperson Sales Target - Achievement Roll-up</a>: monthly sales targets per salesperson, team and category, with achievement.</li>
+      <li><a href="https://apps.odoo.com/apps/modules/20.0/tamadoo_pos_commission" rel="nofollow noopener">POS Commission - Cashier Commission and POS Sales Commission</a>: commission for cashiers on Point of Sale orders.</li>
+      <li><a href="https://apps.odoo.com/apps/modules/20.0/tamadoo_revenue_split" rel="nofollow noopener">Sales Split - Revenue Split and Sales Credit</a>: split the credit of a sale between several salespeople.</li>
+      <li><a href="https://apps.odoo.com/apps/modules/20.0/tamadoo_sales_discount_approval" rel="nofollow noopener">Discount Approval - Sales Discount Limit by Level</a>: discount limits per level, with manager approval on the quotation.</li>
+    </ul>
+      <p><strong>Need a change or a custom version?</strong> If this app almost fits your company but you need an extra field, a different rule or a small new feature, write to <strong>tama.odoo@gmail.com</strong> with your Odoo version and what you need.</p>
+  </div>
+
+  <div>
+    <p>Tamadoo · tama.odoo@gmail.com</p>
+  </div>
+</div></section><section class="cta"><h2>Get Simple Sales Commission</h2><div class="store-buttons"><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/20.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 20.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/19.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 19.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/18.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 18.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/17.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 17.0</small></a><a class="btn btn-store" href="https://apps.odoo.com/apps/modules/16.0/tamadoo_simple_commission" rel="noopener"><span>Get it on the Odoo Apps Store</span><small>Odoo 16.0</small></a></div><p>Questions before buying? Write to <a href="mailto:tama.odoo@gmail.com">tama.odoo@gmail.com</a>.</p></section></article><section class="related"><h2>More Sales, CRM &amp; Purchase apps</h2><ul class="cards"><li class="card" data-cat="sales" data-free="0" data-q="category, team and salesperson sales target - achievement roll-up sales target per period: salesperson target, sales team target and product category target, with achievement from orders or invoices, rolled up level by level. tamadoo_sales_target sales, crm &amp; purchase"><a href="../../modules/tamadoo_sales_target/"><img src="../../assets/tamadoo_sales_target/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Category, Team and Salesperson Sales Target - Achievement Roll-up</span><span class="card-sum">Sales target per period: salesperson target, sales team target and product category target, with achievement from orders or invoices, rolled up level by level.</span><span class="card-meta"><span class="price ">$39</span><span class="vers">Odoo 17–20</span></span></span></a></li><li class="card" data-cat="sales" data-free="0" data-q="commission plans - sales commission with tiers, settlements and vendor bills sales commission and salesperson commission from invoices: percentage, tiered or per-unit rules, refunds deducted, approval, settlements with vendor bills. tamadoo_sales_commission sales, crm &amp; purchase"><a href="../../modules/tamadoo_sales_commission/"><img src="../../assets/tamadoo_sales_commission/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Commission Plans - Sales Commission with Tiers, Settlements and Vendor Bills</span><span class="card-sum">Sales commission and salesperson commission from invoices: percentage, tiered or per-unit rules, refunds deducted, approval, settlements with vendor bills.</span><span class="card-meta"><span class="price ">$39</span><span class="vers">Odoo 16–20</span></span></span></a></li><li class="card" data-cat="sales" data-free="0" data-q="discount approval - sales discount limit by level sales approval for discounts: discount limits per product category and level, quotations above the limit or below the minimum margin go through approval. tamadoo_sales_discount_approval sales, crm &amp; purchase"><a href="../../modules/tamadoo_sales_discount_approval/"><img src="../../assets/tamadoo_sales_discount_approval/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Discount Approval - Sales Discount Limit by Level</span><span class="card-sum">Sales approval for discounts: discount limits per product category and level, quotations above the limit or below the minimum margin go through approval.</span><span class="card-meta"><span class="price ">$39</span><span class="vers">Odoo 17–20</span></span></span></a></li><li class="card" data-cat="sales" data-free="0" data-q="field visit - sales visit and customer visit with gps plan each sales visit and customer visit, check in and out from the phone with gps and photos, and see every field visit on the opportunity and customer. tamadoo_field_visit sales, crm &amp; purchase"><a href="../../modules/tamadoo_field_visit/"><img src="../../assets/tamadoo_field_visit/banner.jpg" alt="" width="560" height="280" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Field Visit - Sales Visit and Customer Visit with GPS</span><span class="card-sum">Plan each sales visit and customer visit, check in and out from the phone with GPS and photos, and see every field visit on the opportunity and customer.</span><span class="card-meta"><span class="price ">$49</span><span class="vers">Odoo 17–20</span></span></span></a></li></ul><p><a href="../../category/sales/">All Sales, CRM &amp; Purchase apps &rarr;</a></p></section></div>
+</main>
+<footer class="site-footer"><div class="wrap"><p><strong>Tamadoo</strong> &middot; Odoo add-ons made in Indonesia &middot; Odoo 16&ndash;20</p><p>Questions or a custom change? <a href="mailto:tama.odoo@gmail.com">tama.odoo@gmail.com</a> &middot; Demo videos: <a href="https://www.youtube.com/@tamadoo-odoo" rel="noopener">YouTube</a></p><p class="fine">All modules are sold and downloaded on the official <a href="https://apps.odoo.com/apps/modules/browse?author=Tamadoo" rel="noopener">Odoo Apps Store</a>. Odoo is a trademark of Odoo S.A.; this site is not affiliated with Odoo S.A.</p></div></footer>
+</body>
+</html>
