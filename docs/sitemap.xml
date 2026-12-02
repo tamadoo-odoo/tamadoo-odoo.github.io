@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://tamadoo-odoo.github.io/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://tamadoo-odoo.github.io/category/accounting/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://tamadoo-odoo.github.io/category/hr/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://tamadoo-odoo.github.io/category/inventory/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://tamadoo-odoo.github.io/category/pos/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://tamadoo-odoo.github.io/category/sales/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://tamadoo-odoo.github.io/category/tools/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://tamadoo-odoo.github.io/category/website/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/category/accounting/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/category/hr/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/category/inventory/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/category/pos/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/category/sales/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/category/tools/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/category/website/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_approval_engine/</loc><lastmod>2026-11-24</lastmod></url>
 <url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_attendance_geofence/</loc><lastmod>2026-11-23</lastmod></url>
 <url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_bank_statement_import_id/</loc><lastmod>2026-11-26</lastmod></url>
@@ -23,6 +23,12 @@
 <url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_document_ai/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_document_ai_whatsapp/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_epod/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_ess/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_ess_cash_advance/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_ess_geofence/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_ess_leave_id/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_ess_overtime/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_ess_payslip/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_field_visit/</loc><lastmod>2026-11-23</lastmod></url>
 <url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_financial_reports_xlsx/</loc><lastmod>2026-11-23</lastmod></url>
 <url><loc>https://tamadoo-odoo.github.io/modules/tamadoo_gps_live_tracking/</loc><lastmod>2026-11-23</lastmod></url>
