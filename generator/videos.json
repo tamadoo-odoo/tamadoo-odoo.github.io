@@ -68,5 +68,75 @@
     "seconds": 43.0,
     "date": "2026-11-24",
     "youtube": "https://youtu.be/pWrKXYbMf4I"
+  },
+  "tamadoo_database_backup": {
+    "file": "tamadoo_database_backup.mp4",
+    "poster": "tamadoo_database_backup.jpg",
+    "seconds": 76.8,
+    "date": "2026-12-04",
+    "youtube": "https://youtu.be/jP0VCgkxvyM"
+  },
+  "tamadoo_db_backup_local": {
+    "file": "tamadoo_db_backup_local.mp4",
+    "poster": "tamadoo_db_backup_local.jpg",
+    "seconds": 64.6,
+    "date": "2026-12-03",
+    "youtube": "https://youtu.be/2Ir-vlcNTNE"
+  },
+  "tamadoo_hide_menu": {
+    "file": "tamadoo_hide_menu.mp4",
+    "poster": "tamadoo_hide_menu.jpg",
+    "seconds": 71.8,
+    "date": "2026-12-03",
+    "youtube": "https://youtu.be/iYXCOA79JeU"
+  },
+  "tamadoo_hide_model_actions": {
+    "file": "tamadoo_hide_model_actions.mp4",
+    "poster": "tamadoo_hide_model_actions.jpg",
+    "seconds": 74.4,
+    "date": "2026-12-03",
+    "youtube": "https://youtu.be/xBqnF1IJMO8"
+  },
+  "tamadoo_pdf_in_browser": {
+    "file": "tamadoo_pdf_in_browser.mp4",
+    "poster": "tamadoo_pdf_in_browser.jpg",
+    "seconds": 83.6,
+    "date": "2026-12-03",
+    "youtube": "https://youtu.be/rbwUdlZdfmE"
+  },
+  "tamadoo_simple_approval": {
+    "file": "tamadoo_simple_approval.mp4",
+    "poster": "tamadoo_simple_approval.jpg",
+    "seconds": 102.4,
+    "date": "2026-12-03",
+    "youtube": "https://youtu.be/Tf_RIXcGbhM"
+  },
+  "tamadoo_simple_commission": {
+    "file": "tamadoo_simple_commission.mp4",
+    "poster": "tamadoo_simple_commission.jpg",
+    "seconds": 83.1,
+    "date": "2026-12-03",
+    "youtube": "https://youtu.be/hbzpD0Po7vM"
+  },
+  "tamadoo_simple_stock_card": {
+    "file": "tamadoo_simple_stock_card.mp4",
+    "poster": "tamadoo_simple_stock_card.jpg",
+    "seconds": 72.5,
+    "date": "2026-12-03",
+    "youtube": "https://youtu.be/Y5PwqOGuZn8"
+  },
+  "tamadoo_stock_no_negative": {
+    "file": "tamadoo_stock_no_negative.mp4",
+    "poster": "tamadoo_stock_no_negative.jpg",
+    "seconds": 56.0,
+    "date": "2026-12-03",
+    "youtube": "https://youtu.be/TSXbcWpOrkQ"
+  },
+  "tamadoo_whatsapp_float": {
+    "file": "tamadoo_whatsapp_float.mp4",
+    "poster": "tamadoo_whatsapp_float.jpg",
+    "seconds": 91.9,
+    "date": "2026-12-04",
+    "youtube": "https://youtu.be/wYBga-GB8j4"
   }
 }
