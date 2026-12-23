@@ -138,5 +138,75 @@
     "seconds": 91.9,
     "date": "2026-12-04",
     "youtube": "https://youtu.be/wYBga-GB8j4"
+  },
+  "tamadoo_revenue_split": {
+    "file": "tamadoo_revenue_split.mp4",
+    "poster": "tamadoo_revenue_split.jpg",
+    "seconds": 109.6,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/bSkOolTx_SQ"
+  },
+  "tamadoo_financial_reports_xlsx": {
+    "file": "tamadoo_financial_reports_xlsx.mp4",
+    "poster": "tamadoo_financial_reports_xlsx.jpg",
+    "seconds": 91.0,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/AgVg8vX_djI"
+  },
+  "tamadoo_pos_qr_payment": {
+    "file": "tamadoo_pos_qr_payment.mp4",
+    "poster": "tamadoo_pos_qr_payment.jpg",
+    "seconds": 88.3,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/EYeIakdUIMY"
+  },
+  "tamadoo_ess": {
+    "file": "tamadoo_ess.mp4",
+    "poster": "tamadoo_ess.jpg",
+    "seconds": 103.9,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/3BcUmC9VBdk"
+  },
+  "tamadoo_mrp_factory_overhead": {
+    "file": "tamadoo_mrp_factory_overhead.mp4",
+    "poster": "tamadoo_mrp_factory_overhead.jpg",
+    "seconds": 83.8,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/JnFKIsul_V4"
+  },
+  "tamadoo_psychometric_test": {
+    "file": "tamadoo_psychometric_test.mp4",
+    "poster": "tamadoo_psychometric_test.jpg",
+    "seconds": 103.8,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/MMcAJq-Ffcs"
+  },
+  "tamadoo_attendance_geofence": {
+    "file": "tamadoo_attendance_geofence.mp4",
+    "poster": "tamadoo_attendance_geofence.jpg",
+    "seconds": 104.7,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/_AAGP5VAZN8"
+  },
+  "tamadoo_stock_realtime_je": {
+    "file": "tamadoo_stock_realtime_je.mp4",
+    "poster": "tamadoo_stock_realtime_je.jpg",
+    "seconds": 108.8,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/iZpgIxMhycA"
+  },
+  "tamadoo_cash_advance": {
+    "file": "tamadoo_cash_advance.mp4",
+    "poster": "tamadoo_cash_advance.jpg",
+    "seconds": 108.9,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/9WC4ytjyzv4"
+  },
+  "tamadoo_epod": {
+    "file": "tamadoo_epod.mp4",
+    "poster": "tamadoo_epod.jpg",
+    "seconds": 102.7,
+    "date": "2026-12-24",
+    "youtube": "https://youtu.be/y_fPif9BsZc"
   }
 }
