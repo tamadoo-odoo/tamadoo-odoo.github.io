@@ -28,6 +28,8 @@ python3 generator/check_site.py
   and add `"tamadoo_<module>": {"file": "<module>.mp4", "poster": "<module>.jpg", "seconds": 42.7,
   "date": "YYYY-MM-DD"}` to `generator/videos.json`. The build copies `generator/videos/` to `docs/videos/`
   and shows a `<video>` player near the top of the module page.
+- Collection pages `free/`, `videos/` and `indonesia/` are built from `COLLECTIONS` (and the `INDONESIA` list) at the
+  top of `generator/build.py`; free apps and apps with a video are picked up automatically.
 - Featured apps and category mapping are at the top of `generator/build.py`; styles are in
   `generator/site.css` (copied to `docs/assets/site.css`).
 

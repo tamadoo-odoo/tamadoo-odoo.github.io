@@ -55,6 +55,28 @@ FEATURED = [
     "tamadoo_attendance_geofence", "tamadoo_database_backup",
 ]
 
+INDONESIA = [
+    "tamadoo_terbilang_idr", "tamadoo_terbilang_idr_sale", "tamadoo_terbilang_idr_purchase",
+    "tamadoo_sequence_roman_month", "tamadoo_sequence_roman_month_account",
+    "tamadoo_bank_statement_import_id", "tamadoo_pos_qris_payment",
+    "tamadoo_payroll_id", "tamadoo_leave_id", "tamadoo_ess_leave_id", "tamadoo_ess_payslip",
+]
+
+COLLECTIONS = [
+    ("free", "Free apps", "Free Odoo apps",
+     "Free apps for Odoo 16 to 20, Community and Enterprise: database backup, hide menus and "
+     "buttons, prevent negative stock, PDF preview and more. Each one is downloaded from the "
+     "official Odoo Apps Store."),
+    ("videos", "Setup videos", "Setup videos for Odoo apps",
+     "Short screen recordings that show each app being set up and used in Odoo, step by step, "
+     "with demo data. Open an app to watch its video."),
+    ("indonesia", "Indonesia", "Odoo apps for Indonesia",
+     "Odoo add-ons for Indonesian companies: terbilang on invoices and orders, Roman-month "
+     "document numbers, bank statement (mutasi rekening) import for BCA, Mandiri, BRI, BNI and "
+     "CIMB Niaga, QRIS at the Point of Sale, statutory leave with cuti bersama, and payroll with "
+     "PPh 21 and BPJS."),
+]
+
 
 def category_key(odoo_category):
     top = (odoo_category or "").split("/")[0].strip().lower()
@@ -432,22 +454,23 @@ def page(ctx, rel_path, title, description, body, og_image=None, jsonld=None, ex
     head.append(extra_head)
     head.append('</head>')
     nav = "".join('<li><a href="%scategory/%s/">%s</a></li>' % (root, k, esc(n)) for k, n, _ in CATEGORIES)
+    nav += "".join('<li><a href="%s%s/">%s</a></li>' % (root, k, esc(n)) for k, n, _, _ in COLLECTIONS)
     header = (
         '<body>\n<a class="skip" href="#main">Skip to content</a>\n'
         '<header class="site-header"><div class="wrap bar">'
         '<a class="brand" href="%s"><img class="logo" src="%sassets/favicon.svg" width="32" height="32" alt="">Tamadoo <span class="brand-sub">Odoo Apps</span></a>'
-        '<nav aria-label="Categories"><details class="menu"><summary>Categories</summary><ul>%s</ul></details></nav>'
+        '<nav aria-label="Categories"><details class="menu"><summary>Browse</summary><ul>%s</ul></details></nav>'
         '</div></header>\n<main id="main">\n' % (root, root, nav)
     )
     footer = (
         '\n</main>\n<footer class="site-footer"><div class="wrap">'
         '<p><strong>Tamadoo</strong> &middot; Odoo add-ons made in Indonesia &middot; Odoo 16&ndash;20</p>'
         '<p>Questions or a custom change? <a href="mailto:%s">%s</a> &middot; '
-        'Demo videos: <a href="%s" rel="noopener">YouTube</a></p>'
+        'Setup videos: <a href="%svideos/">on this site</a>, <a href="%s" rel="noopener">YouTube</a></p>'
         '<p class="fine">All modules are sold and downloaded on the official '
         '<a href="%s" rel="noopener">Odoo Apps Store</a>. Odoo is a trademark of Odoo S.A.; '
         'this site is not affiliated with Odoo S.A.</p>'
-        '</div></footer>\n</body>\n</html>\n' % (SUPPORT_EMAIL, SUPPORT_EMAIL, YOUTUBE_URL, VENDOR_URL)
+        '</div></footer>\n</body>\n</html>\n' % (SUPPORT_EMAIL, SUPPORT_EMAIL, root, YOUTUBE_URL, VENDOR_URL)
     )
     return "\n".join(head) + "\n" + header + body + footer
 
@@ -638,6 +661,11 @@ def build_home(ctx):
         '<span class="cat-count">%d apps</span><span class="cat-desc">%s</span></a></li>'
         % (k, esc(n), len(by_cat[k]), esc(d)) for k, n, d in CATEGORIES if by_cat[k])
     featured = [x for f in FEATURED for x in mods if x["module"] == f]
+    cols_html = "".join(
+        '<li><a href="%s/"><span class="cat-name">%s</span>'
+        '<span class="cat-count">%d %s</span><span class="cat-desc">%s</span></a></li>'
+        % (k, esc(h), len(collection_mods(ctx, k)), "videos" if k == "videos" else "apps", esc(d))
+        for k, _, h, d in COLLECTIONS if collection_mods(ctx, k))
     opts = "".join('<option value="%s">%s</option>' % (k, esc(n)) for k, n, _ in CATEGORIES if by_cat[k])
     body = (
         '<section class="hero"><div class="wrap">'
@@ -654,6 +682,7 @@ def build_home(ctx):
         '</div></section>'
         '<div class="wrap">'
         '<section aria-labelledby="cats"><h2 id="cats">Browse by category</h2><ul class="cats">%s</ul></section>'
+        '<section aria-labelledby="cols"><h2 id="cols">Start here</h2><ul class="cats">%s</ul></section>'
         '<section aria-labelledby="feat"><h2 id="feat">Featured apps</h2><ul class="cards">%s</ul></section>'
         '<section aria-labelledby="allh"><h2 id="allh">All apps</h2>'
         '<div id="filters" class="filters" hidden>'
@@ -669,7 +698,7 @@ def build_home(ctx):
         '<p>Buying and downloading happens on <a href="%s" rel="noopener">apps.odoo.com</a>; '
         'each app page here links to its store listing for every Odoo version.</p></section>'
         '</div>'
-    ) % (len(mods), free, free, cats_html, "".join(card(x, "") for x in featured), opts,
+    ) % (len(mods), free, free, cats_html, cols_html, "".join(card(x, "") for x in featured), opts,
          "".join(card(x, "") for x in mods), SUPPORT_EMAIL, SUPPORT_EMAIL, VENDOR_URL)
     body += SEARCH_JS
     title = "Tamadoo Odoo Apps: POS, Sales, Inventory, Accounting, HR | Odoo 16-20"
@@ -702,6 +731,55 @@ def build_category(ctx, key):
                                    "url": ctx["site_url"] + "modules/%s/" % x["module"], "name": x["name"]}
                                   for i, x in enumerate(mods)]}
     return rel, page(ctx, rel, title, description, body, og_image=mods[0]["banner"], jsonld=jsonld)
+
+
+def collection_mods(ctx, key):
+    mods = ctx["modules"]
+    if key == "free":
+        return [x for x in mods if x["price_value"] == 0]
+    if key == "videos":
+        return [x for x in mods if isinstance(ctx["videos"].get(x["module"]), dict)]
+    return [x for f in INDONESIA for x in mods if x["module"] == f]
+
+
+def video_card(ctx, mod, root):
+    video = ctx["videos"][mod["module"]]
+    secs = int(round(video["seconds"]))
+    return (
+        '<li class="card vid"><a href="%smodules/%s/">'
+        '<img src="%svideos/%s" alt="" width="1280" height="720" loading="lazy" decoding="async">'
+        '<span class="card-body"><span class="card-title">%s</span>'
+        '<span class="card-sum">%s</span>'
+        '<span class="card-meta"><span class="vers">Video %d:%02d</span><span class="vers">Odoo %s</span></span>'
+        '</span></a></li>'
+    ) % (root, mod["module"], root, esc(video["poster"]), esc(mod["name"]), esc(mod["summary"]),
+         secs // 60, secs % 60, esc(mod["versions"]))
+
+
+def build_collection(ctx, key):
+    _, name, h1, desc = next(c for c in COLLECTIONS if c[0] == key)
+    mods = collection_mods(ctx, key)
+    if not mods:
+        return None
+    if key == "videos":
+        cards = "".join(video_card(ctx, x, "../") for x in mods)
+        count = "%d videos." % len(mods)
+    else:
+        cards = "".join(card(x, "../") for x in mods)
+        count = "%d apps." % len(mods)
+    body = (
+        '<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> &rsaquo; '
+        '<span>%s</span></nav>'
+        '<header class="cat-head"><h1>%s</h1><p class="lead">%s %s</p></header>'
+        '<ul class="cards">%s</ul></div>'
+    ) % (esc(name), esc(h1), esc(desc), count, cards)
+    title = "%s, Odoo 16-20 | Tamadoo" % h1
+    rel = "%s/" % key
+    jsonld = {"@context": "https://schema.org", "@type": "ItemList", "name": h1,
+              "itemListElement": [{"@type": "ListItem", "position": i + 1,
+                                   "url": ctx["site_url"] + "modules/%s/" % x["module"], "name": x["name"]}
+                                  for i, x in enumerate(mods)]}
+    return rel, page(ctx, rel, title, meta_desc(desc), body, og_image=mods[0]["banner"], jsonld=jsonld)
 
 
 def build_404(ctx):
@@ -794,6 +872,10 @@ def main():
         pages[rel] = text
     for k, _, _ in CATEGORIES:
         res = build_category(ctx, k)
+        if res:
+            pages[res[0]] = res[1]
+    for k, _, _, _ in COLLECTIONS:
+        res = build_collection(ctx, k)
         if res:
             pages[res[0]] = res[1]
     rel, text = build_home(ctx)
