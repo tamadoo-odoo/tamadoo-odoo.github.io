@@ -563,6 +563,7 @@ def build_module_page(ctx, mod, images, repo):
     raw_desc = repo.blob(idx_sha).decode("utf-8", "replace") if idx_sha else ""
     raw_desc = re.sub(r'<div[^>]*>\s*<a href="https://tamadoo-odoo\.github\.io/modules/[^"]*"[^>]*>.*?</a>\s*<div[^>]*>[^<]*</div>\s*</div>',
                       "", raw_desc, flags=re.S)
+    raw_desc = raw_desc.replace("tamadoo.com &#183; ", "")
     body_html = cleaner.clean(raw_desc) if idx_sha else ""
     mod["dropped_images"] = cleaner.dropped_images
     shots = body_html.count("<img ")
