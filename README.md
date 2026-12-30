@@ -14,14 +14,22 @@ python3 generator/check_site.py
   canonical URLs, Open Graph images, JSON-LD, `sitemap.xml`, `robots.txt` and `404.html`; all other
   links are relative, so a sub-path such as `https://user.github.io/tamadoo/` works too.
 - `--store PATH` points at the `tamadoo_store` repository (default `../tamadoo_store`). Branches
-  `20.0` .. `16.0` are read with `git show`; nothing is checked out. Text, banner and screenshots come
+  `20.0` .. `16.0` are read with `git show`; nothing is checked out. Text and screenshots come
   from `20.0`, or the newest series that has the module.
 - `--status PATH` is the store audit result (default `../tasks/store_audit/store_status.json`). A series
   that is not live on apps.odoo.com gets no store button, only a "not listed yet" note. `--no-status`
   links every series.
 - Run it with a Python that has Pillow (e.g. a workspace Odoo venv) to convert screenshots to WebP and
-  banners to JPEG. Plain `python3` without Pillow copies the original PNG files (larger site).
-  Converted images are cached in `generator/.cache/` (not committed).
+  to draw the module pictures. Plain `python3` without Pillow copies the original PNG files (larger site)
+  and falls back to the store banners. Converted images are cached in `generator/.cache/` (not committed).
+- Module pictures: the site does not show the store `banner.png` (its version text is per series).
+  `generator/share.py` draws `assets/<module>/share.jpg` (1200x630: wordmark, title, summary, "Odoo 16–20",
+  "Free", category, one listing screenshot) and `card.jpg` (600x315, same picture) for every module, and the
+  neutral `assets/tamadoo/share.jpg` for the home, category and collection pages. `share.jpg` is the
+  `og:image`, `twitter:image`, JSON-LD image and the picture on the module page; `card.jpg` is used in lists.
+  The screenshot is the first one of the listing that is not a settings screen; `SHARE_SHOT` at the top of
+  `generator/build.py` names another one per module. Fonts: `generator/brand/fonts` (Lato, OFL).
+  The same input gives the same file, so a rebuild changes only pictures whose text or screenshot changed.
 - YouTube videos: add `"tamadoo_<module>": "<youtube id>"` to `generator/videos.json` (or a
   `youtube_id` key in the manifest) and rebuild.
 - Own demo videos: put `<module>.mp4` (H.264, faststart) and a `<module>.jpg` poster in `generator/videos/`
@@ -33,7 +41,7 @@ python3 generator/check_site.py
 - Featured apps and category mapping are at the top of `generator/build.py`; styles are in
   `generator/site.css` (copied to `docs/assets/site.css`).
 
-`check_site.py` checks every internal link and image, tag balance, alt text, unique titles and
+`check_site.py` checks every internal link and image, the share picture of every page, tag balance, alt text, unique titles and
 descriptions, words listed one per line in the untracked file `generator/.banned_words`, and prints the page count and total size. It exits non-zero on any problem.
 
 ## Publish on GitHub Pages

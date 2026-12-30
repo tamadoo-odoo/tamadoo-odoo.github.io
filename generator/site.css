@@ -112,7 +112,7 @@ input, select { font: inherit; color: var(--text); background: var(--card); bord
 .card a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden; background: var(--card); color: var(--text); text-decoration: none; box-shadow: var(--shadow); }
 .card a:hover { border-color: var(--accent); }
-.card img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: var(--bg-soft); }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 40 / 21; object-fit: cover; background: var(--bg-soft); }
 .card.vid img { aspect-ratio: 16 / 9; }
 .card-body { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; flex: 1; }
 .card-title { font-weight: 700; color: var(--accent); line-height: 1.3; }

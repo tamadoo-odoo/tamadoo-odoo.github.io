@@ -2,7 +2,8 @@
 """Build the Tamadoo static site into docs/ from the tamadoo_store git branches.
 
 Python 3 standard library only. If Pillow is importable, screenshots are
-converted to WebP and banners to JPEG; without it the original files are copied.
+converted to WebP and the site draws its own module pictures (share.py); without
+it the original files are copied and the store banner is used.
 """
 import argparse
 import ast
@@ -37,6 +38,8 @@ try:
     from PIL import Image
 except ImportError:
     Image = None
+
+import share
 
 CATEGORIES = [
     ("pos", "Point of Sale", "POS add-ons for Odoo: payments, cashier control, reports, restaurant and retail tools."),
@@ -371,6 +374,72 @@ def version_label(series_list):
     return ", ".join(str(n) for n in nums)
 
 
+# module -> file name of a listing screenshot, where the automatic choice shows too little
+SHARE_SHOT = {
+    "tamadoo_bank_statement_import_id": "v20_3_transactions.png",
+    "tamadoo_document_ai_whatsapp": "v20_2_wa_conversation_form.png",
+    "tamadoo_ess_geofence": "v20_m05_checked_in.png",
+    "tamadoo_ess_overtime": "v20_m03_overtime_preview.png",
+    "tamadoo_ess_payslip": "v18_m02_payslips.png",
+    "tamadoo_payroll_id": "v18_2_payslip_ter.png",
+    "tamadoo_pos_customer_birthday": "6_birthday_discount.png",
+    "tamadoo_pos_member_price": "5_member_discount.png",
+    "tamadoo_remove_powered_by": "8_after_login_plain.png",
+}
+PLAIN_SHOT_RE = re.compile(r"setting|config", re.I)
+
+
+def pick_shot(repo, tree, module):
+    """Blob sha of the listing screenshot for the module picture, or None."""
+    desc_dir = "%s/static/description/" % module
+    idx_sha = tree.get(desc_dir + "index.html")
+    if not idx_sha:
+        return None
+    paths = []
+    for src in re.findall(r'<img[^>]+src="([^"]+)"', repo.blob(idx_sha).decode("utf-8", "replace")):
+        if re.match(r"^(https?:|data:|//)", src):
+            continue
+        path = os.path.normpath(desc_dir + src.split("?")[0].split("#")[0]).replace(os.sep, "/")
+        if path in tree and os.path.basename(path) not in ("banner.png", "icon.png") and path not in paths:
+            paths.append(path)
+    wanted = [p for p in paths if os.path.basename(p) == SHARE_SHOT.get(module)]
+    if wanted:
+        return tree[wanted[0]]
+    if module in SHARE_SHOT:
+        print("WARN %s: picture screenshot %s is not in the listing" % (module, SHARE_SHOT[module]), file=sys.stderr)
+    plain = [p for p in paths if not PLAIN_SHOT_RE.search(os.path.basename(p))]
+    chosen = (plain or paths)[:1]
+    return tree[chosen[0]] if chosen else None
+
+
+def share_text(mod):
+    """Title and one-line text for the module picture."""
+    summary = mod["summary"]
+    tagline = mod["name"][len(mod["short"]):].lstrip(" -–—")
+    if mod["name"].startswith(mod["short"]) and tagline and len(summary) > 130:
+        summary = tagline
+    return mod["short"], summary
+
+
+def write_pictures(out, rel_dir, key, make, card=True):
+    """Write share.jpg (and card.jpg) under out/rel_dir, drawn by make() unless cached under key."""
+    os.makedirs(CACHE, exist_ok=True)
+    digest = hashlib.sha1(json.dumps(key, sort_keys=True).encode("utf-8")).hexdigest()
+    names = {"share.jpg": os.path.join(CACHE, "share-%s.jpg" % digest),
+             "card.jpg": os.path.join(CACHE, "card-%s.jpg" % digest)}
+    if not all(os.path.exists(p) for p in names.values()):
+        im = make()
+        for name, im2 in (("share.jpg", im), ("card.jpg", share.card_of(im))):
+            with open(names[name], "wb") as f:
+                f.write(share.encode(im2))
+    os.makedirs(os.path.join(out, rel_dir), exist_ok=True)
+    if not card:
+        del names["card.jpg"]
+    for name, cached in names.items():
+        shutil.copy(cached, os.path.join(out, rel_dir, name))
+    return rel_dir + "/share.jpg", rel_dir + "/card.jpg"
+
+
 def load_status(path):
     if not path or not os.path.exists(path):
         return None
@@ -442,7 +511,11 @@ def page(ctx, rel_path, title, description, body, og_image=None, jsonld=None, ex
     ]
     if og_image:
         head.append('<meta property="og:image" content="%s">' % esc(ctx["site_url"] + og_image))
+        if ctx.get("og_size"):
+            head.append('<meta property="og:image:width" content="%d">' % ctx["og_size"][0])
+            head.append('<meta property="og:image:height" content="%d">' % ctx["og_size"][1])
         head.append('<meta name="twitter:card" content="summary_large_image">')
+        head.append('<meta name="twitter:image" content="%s">' % esc(ctx["site_url"] + og_image))
     head += [
         '<meta name="theme-color" content="#714b67">',
         '<link rel="icon" href="%sassets/favicon.svg" type="image/svg+xml">' % root,
@@ -481,13 +554,14 @@ def card(mod, root):
     return (
         '<li class="card" data-cat="%s" data-free="%s" data-q="%s">'
         '<a href="%smodules/%s/">'
-        '<img src="%s%s" alt="" width="560" height="280" loading="lazy" decoding="async">'
+        '<img src="%s%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">'
         '<span class="card-body"><span class="card-title">%s</span>'
         '<span class="card-sum">%s</span>'
         '<span class="card-meta"><span class="price %s">%s</span><span class="vers">Odoo %s</span></span>'
         '</span></a></li>'
     ) % (mod["cat"], "1" if mod["price_value"] == 0 else "0", esc(words), root, mod["module"],
-         root, esc(mod["banner"]), esc(mod["name"]), esc(mod["summary"]), price_cls,
+         root, esc(mod["card"]), mod["card_size"][0], mod["card_size"][1],
+         esc(mod["name"]), esc(mod["summary"]), price_cls,
          esc(mod["price"]), esc(mod["versions"]))
 
 
@@ -517,7 +591,7 @@ def jsonld_app(ctx, mod):
         "operatingSystem": "Odoo " + ", ".join(sorted(mod["series"])),
         "softwareVersion": mod["version"],
         "url": ctx["site_url"] + "modules/%s/" % mod["module"],
-        "image": ctx["site_url"] + mod["banner"],
+        "image": ctx["site_url"] + mod["share"],
         "author": {"@type": "Organization", "name": "Tamadoo", "email": SUPPORT_EMAIL},
         "offers": {
             "@type": "Offer",
@@ -615,7 +689,7 @@ def build_module_page(ctx, mod, images, repo):
         '<div><dt>License</dt><dd>%s</dd></div></dl>'
         '%s'
         '</div>'
-        '<img class="banner" src="../../%s" alt="%s banner" width="560" height="280">'
+        '<img class="banner" src="../../%s" alt="%s banner" width="%d" height="%d">'
         '</header>'
         '%s'
         '<section class="desc" aria-label="Module description">'
@@ -626,11 +700,12 @@ def build_module_page(ctx, mod, images, repo):
         '<p>Questions before buying? Write to <a href="mailto:%s">%s</a>.</p></section>'
         '</article>%s</div>'
     ) % (crumbs, esc(mod["name"]), esc(mod["summary"]), esc(mod["price"]), vers_chips, esc(m),
-         esc(mod["license"]), store_buttons(mod), esc(mod["banner"]), esc(mod["short"]), video_html,
+         esc(mod["license"]), store_buttons(mod), esc(mod["share"]), esc(mod["short"]),
+         mod["share_size"][0], mod["share_size"][1], video_html,
          mod["source"], body_html, esc(mod["short"]), store_buttons(mod), SUPPORT_EMAIL, SUPPORT_EMAIL,
          related_html)
     rel = "modules/%s/" % m
-    return rel, page(ctx, rel, title, description, body, og_image=mod["banner"], jsonld=jsonld_app(ctx, mod))
+    return rel, page(ctx, rel, title, description, body, og_image=mod["share"], jsonld=jsonld_app(ctx, mod))
 
 
 SEARCH_JS = """<script>
@@ -731,7 +806,7 @@ def build_category(ctx, key):
               "itemListElement": [{"@type": "ListItem", "position": i + 1,
                                    "url": ctx["site_url"] + "modules/%s/" % x["module"], "name": x["name"]}
                                   for i, x in enumerate(mods)]}
-    return rel, page(ctx, rel, title, description, body, og_image=mods[0]["banner"], jsonld=jsonld)
+    return rel, page(ctx, rel, title, description, body, og_image=ctx["og_default"], jsonld=jsonld)
 
 
 def collection_mods(ctx, key):
@@ -780,7 +855,7 @@ def build_collection(ctx, key):
               "itemListElement": [{"@type": "ListItem", "position": i + 1,
                                    "url": ctx["site_url"] + "modules/%s/" % x["module"], "name": x["name"]}
                                   for i, x in enumerate(mods)]}
-    return rel, page(ctx, rel, title, meta_desc(desc), body, og_image=mods[0]["banner"], jsonld=jsonld)
+    return rel, page(ctx, rel, title, meta_desc(desc), body, og_image=ctx["og_default"], jsonld=jsonld)
 
 
 def build_404(ctx):
@@ -809,6 +884,8 @@ def main():
     status = None if args.no_status else load_status(args.status)
     print("store status: %s" % ("not used" if status is None else args.status))
     print("Pillow: %s" % ("yes" if Image else "no, images copied unchanged"))
+    own_pictures = share.available()
+    print("module pictures: %s" % ("drawn by the site" if own_pictures else "STORE BANNERS (Pillow or brand/fonts missing)"))
 
     out = args.out
     if os.path.isdir(out):
@@ -841,13 +918,14 @@ def main():
         m = r["module"]
         name = display_name(man.get("name") or m)
         price, pval = fmt_price(man.get("price"), man.get("currency"))
-        banner_path = "%s/static/description/banner.png" % m
         banner = None
-        for s in [r["source"]] + [x for x in SOURCE_ORDER if x in r["series"] and x != r["source"]]:
-            t = r["tree"] if s == r["source"] else repo.tree(s)
-            if banner_path in t:
-                banner = images.put(m, banner_path, t[banner_path], "banner")[0]
-                break
+        if not own_pictures:
+            banner_path = "%s/static/description/banner.png" % m
+            for s in [r["source"]] + [x for x in SOURCE_ORDER if x in r["series"] and x != r["source"]]:
+                t = r["tree"] if s == r["source"] else repo.tree(s)
+                if banner_path in t:
+                    banner = images.put(m, banner_path, t[banner_path], "banner")[0]
+                    break
         cat = category_key(man.get("category"))
         mods.append({
             "module": m, "name": name, "short": short_name(name),
@@ -856,7 +934,8 @@ def main():
             "license": man.get("license") or "", "version": man.get("version") or "",
             "series": r["series"], "listed": r["listed"], "source": r["source"],
             "versions": version_label(r["series"]), "cat": cat, "cat_name": CAT_BY_KEY[cat][1],
-            "banner": banner or "assets/og-default.jpg", "manifest": man, "tree": r["tree"],
+            "share": banner, "card": banner, "share_size": (560, 280), "card_size": (560, 280),
+            "manifest": man, "tree": r["tree"],
             "date": repo.last_date(r["source"], m),
         })
     shorts = [x["short"] for x in mods]
@@ -864,8 +943,32 @@ def main():
         if shorts.count(x["short"]) > 1:
             x["short"] = x["name"]
     mods.sort(key=lambda x: ([c[0] for c in CATEGORIES].index(x["cat"]), x["name"].lower()))
-    og_default = next((x["banner"] for x in mods if x["module"] == FEATURED[0]), mods[0]["banner"])
-    ctx = {"site_url": site_url, "modules": mods, "videos": videos, "og_default": og_default}
+    og_default, og_size = None, None
+    if own_pictures:
+        src_hash = share.source_hash()
+        og_size = (share.W, share.H)
+        for x in mods:
+            title, text = share_text(x)
+            free = x["price_value"] == 0
+            shot_sha = pick_shot(repo, x["tree"], x["module"])
+            poster = None
+            if not shot_sha and isinstance(videos.get(x["module"]), dict):
+                with open(os.path.join(video_dir, videos[x["module"]]["poster"]), "rb") as f:
+                    poster = f.read()
+            key = [src_hash, title, text, x["versions"], free, x["cat_name"],
+                   shot_sha or (hashlib.sha1(poster).hexdigest() if poster else "")]
+            x["share"], x["card"] = write_pictures(
+                out, "assets/" + x["module"], key,
+                lambda: share.module_picture(title, text, x["versions"], free, x["cat_name"],
+                                             repo.blob(shot_sha) if shot_sha else poster))
+            x["share_size"], x["card_size"] = og_size, (share.CARD_W, share.CARD_H)
+        cat_names = [n for k, n, _ in CATEGORIES if any(x["cat"] == k for x in mods)]
+        og_default = write_pictures(out, "assets/tamadoo", [src_hash, cat_names],
+                                    lambda: share.neutral_picture(cat_names), card=False)[0]
+    else:
+        for x in mods:
+            x["share"] = x["card"] = x["share"] or mods[0]["share"]
+    ctx = {"site_url": site_url, "modules": mods, "videos": videos, "og_default": og_default, "og_size": og_size}
 
     pages = {}
     for mod in mods:

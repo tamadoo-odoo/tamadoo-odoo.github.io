@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the built site in docs/: internal links, images, tag balance, banned words, size."""
+"""Check the built site in docs/: internal links, images, share pictures, tag balance, banned words, size."""
 import os
 import re
 import sys
@@ -25,6 +25,8 @@ class Page(HTMLParser):
         self.stack, self.errors, self.refs, self.imgs_no_alt, self.ids = [], [], [], 0, set()
         self.titles = 0
         self.desc = None
+        self.canonical = None
+        self.share = {}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -34,6 +36,10 @@ class Page(HTMLParser):
             self.titles += 1
         if tag == "meta" and a.get("name") == "description":
             self.desc = a.get("content")
+        if tag == "meta" and (a.get("property") or a.get("name")) in ("og:image", "twitter:image"):
+            self.share[a.get("property") or a.get("name")] = a.get("content") or ""
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a.get("href")
         for k in ("href", "src", "poster"):
             if a.get(k) and not (tag == "link" and a.get("rel") == "canonical") and tag != "meta":
                 self.refs.append((tag, a[k]))
@@ -63,8 +69,17 @@ class Page(HTMLParser):
                 break
 
 
+def site_url():
+    parser = Page()
+    with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
+        parser.feed(f.read())
+    return parser.canonical or ""
+
+
 def main():
     banned_words = banned_re()
+    base = site_url()
+    share_bad = []
     pages = []
     for d, _, files in os.walk(ROOT):
         pages += [os.path.join(d, f) for f in files if f.endswith(".html")]
@@ -89,6 +104,13 @@ def main():
             descs.setdefault(parser.desc or "", []).append(rel_page)
         if rel_page == "404.html":
             continue
+        for key in ("og:image", "twitter:image") if parser.canonical else ():
+            url = parser.share.get(key)
+            target = os.path.join(ROOT, unquote(url[len(base):])) if url and base and url.startswith(base) else None
+            if target and os.path.isfile(target):
+                used_files.add(target)
+            else:
+                share_bad.append((rel_page, key, url or "missing"))
         for tag, ref in parser.refs:
             parts = urlsplit(ref)
             if parts.scheme or ref.startswith("//"):
@@ -119,10 +141,13 @@ def main():
     print("banned-word list: %s" % ("generator/.banned_words" if banned_words else "none (file missing)"))
     print("tag errors: %d, img without alt: %d, banned words: %d" % (len(errors), no_alt, len(banned)))
     print("duplicate titles: %d, duplicate descriptions: %d" % (len(dup_titles), len(dup_descs)))
+    print("share pictures (og:image, twitter:image) missing or not an absolute site URL: %d" % len(share_bad))
     print("image files: %d, unreferenced: %d" % (len(assets), len(unused)))
     print("total size: %.1f MB, files: %d" % (size / 1e6, len(all_files)))
     for x in broken[:30]:
         print("BROKEN", *x)
+    for x in share_bad[:30]:
+        print("SHARE", *x)
     for x in errors[:30]:
         print("TAG", x)
     for x in banned:
@@ -133,7 +158,7 @@ def main():
         print("DUP DESC", t, v)
     for f in unused[:10]:
         print("UNUSED", os.path.relpath(f, ROOT))
-    sys.exit(1 if broken or errors or banned or no_alt or dup_titles or dup_descs else 0)
+    sys.exit(1 if broken or share_bad or errors or banned or no_alt or dup_titles or dup_descs else 0)
 
 
 if __name__ == "__main__":
