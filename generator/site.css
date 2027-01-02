@@ -164,6 +164,24 @@ input, select { font: inherit; color: var(--text); background: var(--card); bord
   border-radius: 0 var(--radius) var(--radius) 0; }
 .family { margin: 0 0 44px; }
 .family h2 a { color: inherit; }
+.family, .set-part { scroll-margin-top: 72px; }
+.card-packs { font-size: .85rem; font-weight: 600; color: var(--accent-strong); }
+.jump ul { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a { display: block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--text); text-decoration: none; font-size: .92rem; }
+.jump a:hover { border-color: var(--accent); }
+.how { margin: 0 0 36px; padding: 4px 20px 12px; background: var(--bg-soft); border-radius: var(--radius); max-width: 900px; }
+.how h2 { margin-top: .8em; }
+.how ul, .how ol { padding-left: 1.3em; }
+.how li { margin: .35em 0; }
+.set-part { margin: 0 0 48px; }
+.set-part > p { max-width: 75ch; }
+.set-part figure { margin: 18px 0; max-width: 900px; }
+.set-part figure img { display: block; border: 1px solid var(--line); border-radius: 8px; }
+.set-part figcaption { font-size: .88rem; color: var(--muted); margin-top: 6px; }
+.pack-links { padding-left: 1.3em; margin: 0 0 18px; }
+.pack-links li { margin: .2em 0; }
+.set-more { margin: 0 0 40px; max-width: 75ch; }
 
 /* footer */
 .site-footer { border-top: 1px solid var(--line); background: var(--bg-soft); padding: 20px 0 28px; font-size: .92rem; }

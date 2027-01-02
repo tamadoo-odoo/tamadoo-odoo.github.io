@@ -38,6 +38,16 @@ python3 generator/check_site.py
   and shows a `<video>` player near the top of the module page.
 - Collection pages `free/`, `videos/`, `indonesia/` and `designs/` are built from `COLLECTIONS` (and the `INDONESIA` list) at the
   top of `generator/build.py`; free apps and apps with a video are picked up automatically.
+- `indonesia/documents/` presents the Indonesian paperwork modules as one set (`DOC_SET` at the top of
+  `generator/build.py`: the texts, the modules of each part and one listing screenshot per part). A part is
+  shown only while its first module has a store listing. The page is linked from the menu, the home page,
+  `indonesia/`, `designs/` and a "Used together" section on the page of each module of the set.
+- The order of the families on `designs/` is `DESIGN_ORDER`.
+- Add-on packs have a page of their own but no card in the home and category lists: the card of their module
+  says "+ N add-on packs" and is found by a search for a pack's name.
+- Version wording: listing text comes from the newest series, so it says "Odoo 20". Where every other series
+  of the module has the same sentence with its own number, the page says "Odoo 16–20" (the versions of the
+  module). Headings, links, lines ending with a colon and sentences that differ between series stay as written.
 - Add-on packs: a module named `<something>_pack_<N>` whose manifest `depends` on another module of the
   store repository is shown as a pack of that module. Its page links to the base module, the base module page
   lists its packs, and `designs/` groups every module that has packs with those packs. Nothing is listed by hand.

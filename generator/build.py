@@ -60,9 +60,11 @@ FEATURED = [
 
 INDONESIA = [
     "tamadoo_terbilang_idr", "tamadoo_terbilang_idr_sale", "tamadoo_terbilang_idr_purchase",
+    "tamadoo_kwitansi",
     "tamadoo_sequence_roman_month", "tamadoo_sequence_roman_month_account",
     "tamadoo_bank_statement_import_id", "tamadoo_pos_qris_payment",
     "tamadoo_payroll_id", "tamadoo_leave_id", "tamadoo_ess_leave_id", "tamadoo_ess_payslip",
+    "tamadoo_hr_letter_id",
 ]
 
 COLLECTIONS = [
@@ -74,16 +76,141 @@ COLLECTIONS = [
      "Short screen recordings that show each app being set up and used in Odoo, step by step, "
      "with demo data. Open an app to watch its video."),
     ("indonesia", "Indonesia", "Odoo apps for Indonesia",
-     "Odoo add-ons for Indonesian companies: terbilang on invoices and orders, Roman-month "
+     "Odoo add-ons for Indonesian companies: terbilang on invoices and orders, kwitansi, Roman-month "
      "document numbers, bank statement (mutasi rekening) import for BCA, Mandiri, BRI, BNI and "
-     "CIMB Niaga, QRIS at the Point of Sale, statutory leave with cuti bersama, and payroll with "
-     "PPh 21 and BPJS."),
+     "CIMB Niaga, QRIS at the Point of Sale, statutory leave with cuti bersama, payroll with "
+     "PPh 21 and BPJS, and HR letters such as Surat Keterangan Kerja and Paklaring."),
     ("designs", "Designs", "Design modules for Odoo",
      "Ready-made designs for what Odoo prints, sends and shows: invoice and quotation PDFs, "
      "e-mails, the login page, product labels, certificates, kwitansi, Indonesian HR letters and "
      "employee ID cards. Each module below brings its own designs; an add-on pack puts three more "
      "in the same list and needs its module installed."),
 ]
+
+# designs/: what every company prints and sends first, then by app, then the Indonesian documents;
+# a module with packs that is not named here follows at the end
+DESIGN_ORDER = [
+    "tamadoo_document_designs", "tamadoo_email_designs", "tamadoo_login_page",
+    "tamadoo_product_label_designs", "tamadoo_certificate_designs", "tamadoo_employee_badge_id",
+    "tamadoo_kwitansi", "tamadoo_hr_letter_id",
+]
+
+# indonesia/documents/: modules presented as one set. A part is shown only while its first module has a
+# store listing; "shot" is (module, end of the screenshot file name without the vNN_ prefix). The texts
+# are HTML and state only what the store listings of the modules say.
+DOC_SET = {
+    "rel": "indonesia/documents/",
+    "name": "Indonesian documents",
+    "h1": "Indonesian business documents in Odoo",
+    "desc": "Odoo add-ons for the paperwork of a company in Indonesia: invoice and quotation designs, "
+            "terbilang under the total, document numbers with a Roman month, kwitansi for money received "
+            "and HR letters such as Surat Keterangan Kerja and Paklaring.",
+    "lead": "The modules a company in Indonesia uses for its paperwork, and how they work together: the "
+            "design of invoices and quotations, terbilang under the total, document numbers with a Roman "
+            "month, kwitansi for money received, and HR letters.",
+    "flow_title": "From quotation to kwitansi",
+    "flow": [
+        (["tamadoo_document_designs"],
+         "<strong>One design for every PDF.</strong> Choose a layout once in Odoo's Configure Document "
+         "Layout window; quotations, sales orders, invoices, purchase orders and delivery slips are "
+         "printed in it, with the company's logo, colours and font."),
+        (["tamadoo_terbilang_idr"],
+         "<strong>Quotation and sales order.</strong> The total is printed in Indonesian words under the "
+         "total, for example <em>Terbilang: Satu juta dua ratus ribu rupiah</em>."),
+        (["tamadoo_sequence_roman_month"],
+         "<strong>Order numbers.</strong> Sales orders, purchase orders and transfers can be numbered "
+         "with the month as a Roman numeral, like 001/SO/IX/2026."),
+        (["tamadoo_terbilang_idr", "tamadoo_sequence_roman_month_account"],
+         "<strong>Invoice.</strong> The invoice carries the terbilang line under its total and a number "
+         "like 001/INV/XI/2026 that restarts every month."),
+        (["tamadoo_kwitansi"],
+         "<strong>Payment.</strong> When the customer pays, print a kwitansi from the payment or from "
+         "the invoice: amount in words, its own number, signature block and a box for the materai."),
+        (["tamadoo_hr_letter_id"],
+         "<strong>Employees.</strong> Surat Keterangan Kerja, Paklaring, offer letters, warning letters "
+         "and Surat Tugas are printed from the employee form, numbered and kept on record."),
+    ],
+    "flow_note": "Each module is a separate listing on the Odoo Apps Store and can be installed without "
+                 "the others. Three things come in pairs: the terbilang add-ons for Sales and Purchase "
+                 "need Terbilang IDR, invoice numbering needs Roman Numeral Sequence, and an add-on pack "
+                 "needs the module it extends.",
+    "parts": [
+        {"id": "designs", "title": "The look of invoices, quotations and orders",
+         "modules": ["tamadoo_document_designs"],
+         "shot": ("tamadoo_document_designs", "8_five_designs"),
+         "alt": "An invoice printed in the five designs Banner, Accent, Panel, Letterhead and Ink",
+         "text": [
+             "Invoice and Quotation Designs adds five layouts to Odoo's own Configure Document Layout "
+             "window: Banner, Accent, Panel, Letterhead and Ink. They are document layouts, so one choice "
+             "applies to invoices, quotations, sales orders, purchase orders, delivery slips and every "
+             "other report that uses the company layout. Logo, colours, font, tagline, footer and paper "
+             "format stay the standard Odoo settings, with the live preview.",
+             "A design styles the header, the footer, the title, the tables and the totals. Which columns "
+             "and texts a document has is not changed. This module is not specific to Indonesia; it is "
+             "in this set because it decides how the documents below look.",
+         ],
+         "packs_text": "Five add-on packs bring three more layouts each, in a corporate, bold, elegant, "
+                       "minimal or retail style:"},
+        {"id": "terbilang", "title": "Terbilang under the total",
+         "modules": ["tamadoo_terbilang_idr", "tamadoo_terbilang_idr_sale", "tamadoo_terbilang_idr_purchase"],
+         "shot": ("tamadoo_terbilang_idr", "1_invoice"),
+         "alt": "Invoice PDF with the line Terbilang: Satu juta dua ratus ribu rupiah under the total",
+         "text": [
+             "Terbilang IDR prints the invoice total in Indonesian words under the total of the invoice "
+             "PDF, with the Indonesian rules for se- (seratus, seribu, but satu juta) and with rupiah and "
+             "sen. It is printed on documents in IDR, or in every currency if you switch that on. The "
+             "line can be switched off per company, and the capitalisation is your choice.",
+             "Two add-ons do the same on quotations and sales orders and on requests for quotation and "
+             "purchase orders. They are installed automatically when Terbilang IDR is installed together "
+             "with Sales or Purchase, and follow the same settings.",
+         ]},
+        {"id": "numbers", "title": "Document numbers with a Roman month",
+         "modules": ["tamadoo_sequence_roman_month_account", "tamadoo_sequence_roman_month"],
+         "shot": ("tamadoo_sequence_roman_month_account", "2_invoices"),
+         "alt": "Invoice list with numbers such as 001/INV/XI/2026 and 001/RINV/XI/2026",
+         "text": [
+             "Invoice Numbering with Roman Month numbers invoices, vendor bills, credit notes and journal "
+             "entries like 001/INV/XI/2026. It is one option per journal: the month comes from the "
+             "accounting date and the counter restarts every month. Entries that already have a number "
+             "keep it.",
+             "Roman Numeral Sequence adds the Roman month to Odoo's sequences, for numbers like "
+             "001/SO/IX/2026 on sales orders, purchase orders, transfers and manufacturing orders. "
+             "Invoices are not numbered by sequences in Odoo, which is why they have their own module; "
+             "that module installs Roman Numeral Sequence with it.",
+         ]},
+        {"id": "kwitansi", "title": "Kwitansi for money received",
+         "modules": ["tamadoo_kwitansi"],
+         "shot": ("tamadoo_kwitansi", "11_five_designs"),
+         "alt": "Kwitansi printed in the five designs Classic, Modern, Formal, Minimal and Compact with Stub",
+         "text": [
+             "Kwitansi prints an Indonesian payment receipt from a customer payment, or from a customer "
+             "invoice with money received: Sudah terima dari, Uang sejumlah (the amount in words), Untuk "
+             "pembayaran, the amount in figures, place and date, a signature block and an empty box for "
+             "the materai. Each kwitansi gets its number at the first print and keeps it; a wrong one is "
+             "cancelled with a reason and stays in the list.",
+             "The amount in words is built in, in Indonesian and English, so Kwitansi does not need "
+             "Terbilang IDR. The five designs (Classic, Modern, Compact with Stub, Minimal and Formal) "
+             "use the logo and the document layout colours of the company.",
+         ],
+         "packs_text": "Five add-on packs bring three more kwitansi designs each:"},
+        {"id": "letters", "title": "HR letters",
+         "modules": ["tamadoo_hr_letter_id"],
+         "shot": ("tamadoo_hr_letter_id", "11_letters"),
+         "alt": "The five HR letters in Bahasa Indonesia and in English",
+         "text": [
+             "Surat HR Indonesia prints five letters from the employee form: Surat Keterangan Kerja, "
+             "Surat Keterangan Pernah Bekerja (Paklaring), Surat Penawaran Kerja, Surat Peringatan SP-1 "
+             "to SP-3 and Surat Tugas, each in Bahasa Indonesia or English. Every letter type has its "
+             "own number with a Roman month, for example 001/SKK/HRD/I/2027, and each issued letter is "
+             "kept with its number, its data and the PDF.",
+             "The letterhead is a kop surat built from the company data, the company's own document "
+             "layout, or none for pre-printed paper. The module has its own numbering and does not read "
+             "payroll: amounts in a letter are typed when it is issued.",
+         ],
+         "packs_text": "Five add-on packs bring three more letters each:"},
+    ],
+}
+SET_MODULES = [m for part in DOC_SET["parts"] for m in part["modules"]]
 
 PACK_RE = re.compile(r"_pack_(\d+)$")
 
@@ -218,11 +345,60 @@ HIDDEN_RE = re.compile(r"display\s*:\s*none", re.I)
 VENDOR_LLM_RE = re.compile(r"Gemini\s*(?:/|or)\s*[A-Z][a-z]+")
 
 
+ODOO_VERSION_RE = r"\bOdoo %s(?:\.0)?(?!\.?\d)"
+
+
+def text_nodes(node):
+    for c in node.children:
+        if isinstance(c, str):
+            yield c
+        else:
+            yield from text_nodes(c)
+
+
+# headings and links keep their version: what follows a heading, or the page a link opens, is from one series
+AS_WRITTEN = {"h1", "h2", "h3", "h4", "h5", "h6", "a"}
+
+
+def version_neutral(repo, mod, trees):
+    """Return a function for the text of a listing: "Odoo 20" becomes "Odoo 16-20" in a sentence that
+    every other series of the module has too, each with its own number. Other sentences are not touched,
+    nor is a line that ends with a colon (it introduces a list that can differ per series)."""
+    others = [s for s in mod["series"] if s != mod["source"]]
+    if not others:
+        return None
+    src_re = re.compile(ODOO_VERSION_RE % int(float(mod["source"])))
+    path = "%s/static/description/index.html" % mod["module"]
+    known = []
+    for s in others:
+        sha = trees[s].get(path)
+        if not sha:
+            return None
+        tb = TreeBuilder()
+        tb.feed(repo.blob(sha).decode("utf-8", "replace"))
+        tb.close()
+        own_re = re.compile(ODOO_VERSION_RE % int(float(s)))
+        known.append({own_re.sub("Odoo NN", " ".join(t.split())) for t in text_nodes(tb.root)})
+    label = " and ".join(mod["versions"].rsplit(", ", 1))
+
+    def neutral(text):
+        if not src_re.search(text) or text.rstrip().endswith(":"):
+            return text
+        key = src_re.sub("Odoo NN", " ".join(text.split()))
+        if all(key in k for k in known):
+            mod["neutral"] = mod.get("neutral", 0) + 1
+            return src_re.sub("Odoo " + label, text)
+        return text
+    return neutral
+
+
 class DescriptionCleaner:
     """Turns a store index.html into plain, layout-safe HTML."""
 
-    def __init__(self, resolve_img):
+    def __init__(self, resolve_img, neutral=None):
         self.resolve_img = resolve_img
+        self.neutral = neutral
+        self.as_written = 0
         self.dropped_images = []
 
     def clean(self, source):
@@ -237,7 +413,16 @@ class DescriptionCleaner:
 
     def render_child(self, c):
         if isinstance(c, str):
-            return html.escape(c, quote=False)
+            return html.escape(self.neutral(c) if self.neutral and not self.as_written else c, quote=False)
+        if c.tag not in AS_WRITTEN:
+            return self.render_node(c)
+        self.as_written += 1
+        try:
+            return self.render_node(c)
+        finally:
+            self.as_written -= 1
+
+    def render_node(self, c):
         tag = c.tag
         style = c.attrs.get("style", "")
         if tag in DROP_WITH_CONTENT or tag == "h1" or HIDDEN_RE.search(style):
@@ -324,6 +509,7 @@ class ImageStore:
         self.repo = repo
         self.docs = docs
         self.count = 0
+        self.first = {}
         os.makedirs(CACHE, exist_ok=True)
 
     def put(self, module, src_path, sha, kind):
@@ -361,7 +547,9 @@ class ImageStore:
         with open(os.path.join(self.docs, rel), "wb") as f:
             f.write(data)
         self.count += 1
-        return rel.replace(os.sep, "/"), meta["w"], meta["h"]
+        res = rel.replace(os.sep, "/"), meta["w"], meta["h"]
+        self.first.setdefault((module, src_path), res)
+        return res
 
 
 # ---------------------------------------------------------------- data
@@ -495,7 +683,7 @@ def collect(repo, status):
             "module": m, "source": src, "series": series, "listed": listed, "manifest": man,
             "tree": trees[src],
         })
-    return result
+    return result, trees
 
 
 # ---------------------------------------------------------------- html
@@ -549,7 +737,10 @@ def page(ctx, rel_path, title, description, body, og_image=None, jsonld=None, ex
     head.append(extra_head)
     head.append('</head>')
     nav = "".join('<li><a href="%scategory/%s/">%s</a></li>' % (root, k, esc(n)) for k, n, _ in CATEGORIES)
-    nav += "".join('<li><a href="%s%s/">%s</a></li>' % (root, k, esc(n)) for k, n, _, _ in COLLECTIONS)
+    for k, n, _, _ in COLLECTIONS:
+        nav += '<li><a href="%s%s/">%s</a></li>' % (root, k, esc(n))
+        if k == "indonesia" and ctx.get("doc_set"):
+            nav += '<li><a href="%s%s">%s</a></li>' % (root, DOC_SET["rel"], esc(DOC_SET["name"]))
     header = (
         '<body>\n<a class="skip" href="#main">Skip to content</a>\n'
         '<header class="site-header"><div class="wrap bar">'
@@ -570,20 +761,29 @@ def page(ctx, rel_path, title, description, body, og_image=None, jsonld=None, ex
     return "\n".join(head) + "\n" + header + body + footer
 
 
-def card(mod, root):
+def count_packs(n):
+    return "%d add-on pack%s" % (n, "" if n == 1 else "s")
+
+
+def card(mod, root, packs=True):
+    """packs: the card stands for its add-on packs too (lists where the packs have no card of their own)."""
     price_cls = "free" if mod["price_value"] == 0 else ""
-    words = " ".join([mod["name"], mod["summary"], mod["module"], mod["cat_name"]]).lower()
+    words = [mod["name"], mod["summary"], mod["module"], mod["cat_name"]]
+    packs_line = ""
+    if packs and mod["packs"]:
+        words += [y["name"] for y in mod["packs"]]
+        packs_line = '<span class="card-packs">+ %s</span>' % count_packs(len(mod["packs"]))
     return (
         '<li class="card" data-cat="%s" data-free="%s" data-q="%s">'
         '<a href="%smodules/%s/">'
         '<img src="%s%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">'
         '<span class="card-body"><span class="card-title">%s</span>'
-        '<span class="card-sum">%s</span>'
+        '<span class="card-sum">%s</span>%s'
         '<span class="card-meta"><span class="price %s">%s</span><span class="vers">Odoo %s</span></span>'
         '</span></a></li>'
-    ) % (mod["cat"], "1" if mod["price_value"] == 0 else "0", esc(words), root, mod["module"],
+    ) % (mod["cat"], "1" if mod["price_value"] == 0 else "0", esc(" ".join(words).lower()), root, mod["module"],
          root, esc(mod["card"]), mod["card_size"][0], mod["card_size"][1],
-         esc(mod["name"]), esc(mod["summary"]), price_cls,
+         esc(mod["name"]), esc(mod["summary"]), packs_line, price_cls,
          esc(mod["price"]), esc(mod["versions"]))
 
 
@@ -654,7 +854,7 @@ def build_module_page(ctx, mod, images, repo):
         rel, w, h = images.put(m, path, sha, "shot")
         return "../../" + rel, w, h
 
-    cleaner = DescriptionCleaner(resolve)
+    cleaner = DescriptionCleaner(resolve, version_neutral(repo, mod, ctx["trees"]))
     idx_sha = tree.get(desc_dir + "index.html")
     raw_desc = repo.blob(idx_sha).decode("utf-8", "replace") if idx_sha else ""
     raw_desc = re.sub(r'<div[^>]*>\s*<a href="https://tamadoo-odoo\.github\.io/modules/[^"]*"[^>]*>.*?</a>\s*<div[^>]*>[^<]*</div>\s*</div>',
@@ -692,13 +892,21 @@ def build_module_page(ctx, mod, images, repo):
         family = [base] + [x for x in base["packs"] if x is not mod]
         related_html = ('<section class="related"><h2>%s and its other packs</h2><ul class="cards">%s</ul>'
                         '<p><a href="../../designs/">All design modules and packs &rarr;</a></p></section>'
-                        % (esc(base["short"]), "".join(card(x, "../../") for x in family)))
+                        % (esc(base["short"]), "".join(card(x, "../../", packs=False) for x in family)))
     elif mod["packs"]:
         packs_html = ('<section class="packs"><h2>Add-on packs for %s</h2>'
                       '<p>Each pack is a separate module on the Odoo Apps Store and needs %s installed.</p>'
                       '<ul class="cards">%s</ul>'
                       '<p><a href="../../designs/">All design modules and packs &rarr;</a></p></section>'
                       % (esc(mod["short"]), esc(mod["short"]), "".join(card(x, "../../") for x in mod["packs"])))
+    set_html = ""
+    if m in SET_MODULES and ctx.get("doc_set"):
+        others = [x for x in ctx["doc_set"] if x["module"] != m]
+        set_html = ('<section class="related"><h2>Used together: %s</h2>'
+                    '<p>%s works next to these modules for the paperwork of a company in Indonesia. '
+                    '<a href="../../%s">How they fit together &rarr;</a></p><ul class="cards">%s</ul></section>'
+                    % (esc(DOC_SET["name"]), esc(mod["short"]), DOC_SET["rel"],
+                       "".join(card(x, "../../") for x in others)))
     if related and not base:
         related_html = ('<section class="related"><h2>More %s apps</h2><ul class="cards">%s</ul>'
                         '<p><a href="../../category/%s/">All %s apps &rarr;</a></p></section>'
@@ -737,12 +945,12 @@ def build_module_page(ctx, mod, images, repo):
         '</section>%s'
         '<section class="cta"><h2>Get %s</h2>%s'
         '<p>Questions before buying? Write to <a href="mailto:%s">%s</a>.</p></section>'
-        '</article>%s</div>'
+        '</article>%s%s</div>'
     ) % (crumbs, esc(mod["name"]), esc(mod["summary"]), base_note, esc(mod["price"]), vers_chips, esc(m),
          esc(mod["license"]), store_buttons(mod), esc(mod["share"]), esc(mod["short"]),
          mod["share_size"][0], mod["share_size"][1], video_html,
          mod["source"], body_html, packs_html, esc(mod["short"]), store_buttons(mod), SUPPORT_EMAIL, SUPPORT_EMAIL,
-         related_html)
+         set_html, related_html)
     rel = "modules/%s/" % m
     return rel, page(ctx, rel, title, description, body, og_image=mod["share"], jsonld=jsonld_app(ctx, mod))
 
@@ -768,7 +976,8 @@ run();
 
 
 def build_home(ctx):
-    mods = ctx["modules"]
+    packs = sum(1 for x in ctx["modules"] if x["base"])
+    mods = [x for x in ctx["modules"] if not x["base"]]
     by_cat = {k: [x for x in mods if x["cat"] == k] for k, _, _ in CATEGORIES}
     free = sum(1 for x in mods if x["price_value"] == 0)
     cats_html = "".join(
@@ -776,17 +985,30 @@ def build_home(ctx):
         '<span class="cat-count">%d apps</span><span class="cat-desc">%s</span></a></li>'
         % (k, esc(n), len(by_cat[k]), esc(d)) for k, n, d in CATEGORIES if by_cat[k])
     featured = [x for f in FEATURED for x in mods if x["module"] == f]
-    cols_html = "".join(
-        '<li><a href="%s/"><span class="cat-name">%s</span>'
-        '<span class="cat-count">%d %s</span><span class="cat-desc">%s</span></a></li>'
-        % (k, esc(h), len(collection_mods(ctx, k)), "videos" if k == "videos" else "apps", esc(d))
-        for k, _, h, d in COLLECTIONS if collection_mods(ctx, k))
+    cols_html = ""
+    for k, _, h, d in COLLECTIONS:
+        found = collection_mods(ctx, k)
+        if not found:
+            continue
+        in_packs = sum(1 for x in found if x["base"])
+        count = "%d %s" % (len(found) - in_packs, "videos" if k == "videos" else "apps")
+        if in_packs:
+            count += " and %s" % count_packs(in_packs)
+        cols_html += ('<li><a href="%s/"><span class="cat-name">%s</span>'
+                      '<span class="cat-count">%s</span><span class="cat-desc">%s</span></a></li>'
+                      % (k, esc(h), count, esc(d)))
+    if ctx.get("doc_set"):
+        set_packs = sum(len(x["packs"]) for x in ctx["doc_set"])
+        cols_html += ('<li><a href="%s"><span class="cat-name">%s</span>'
+                      '<span class="cat-count">%d apps%s</span><span class="cat-desc">%s</span></a></li>'
+                      % (DOC_SET["rel"], esc(DOC_SET["name"]), len(ctx["doc_set"]),
+                         " and %s" % count_packs(set_packs) if set_packs else "", esc(DOC_SET["desc"])))
     opts = "".join('<option value="%s">%s</option>' % (k, esc(n)) for k, n, _ in CATEGORIES if by_cat[k])
     body = (
         '<section class="hero"><div class="wrap">'
         '<h1>Odoo apps for POS, Sales, Inventory, Accounting, HR and Website</h1>'
-        '<p class="lead">Tamadoo makes add-on modules for Odoo in Indonesia: %d apps for '
-        'Odoo 16, 17, 18, 19 and 20, %d of them free. Every app is sold and downloaded on the '
+        '<p class="lead">Tamadoo makes add-on modules for Odoo in Indonesia: %d apps%s for '
+        'Odoo 16, 17, 18, 19 and 20, %d of the apps free. Every app is sold and downloaded on the '
         'official Odoo Apps Store.</p>'
         '<form class="hero-search" action="./" method="get" role="search">'
         '<label for="hq" class="sr">Search apps</label>'
@@ -813,12 +1035,13 @@ def build_home(ctx):
         '<p>Buying and downloading happens on <a href="%s" rel="noopener">apps.odoo.com</a>; '
         'each app page here links to its store listing for every Odoo version.</p></section>'
         '</div>'
-    ) % (len(mods), free, free, cats_html, cols_html, "".join(card(x, "") for x in featured), opts,
+    ) % (len(mods), " and %s" % count_packs(packs) if packs else "", free, free, cats_html, cols_html, "".join(card(x, "") for x in featured), opts,
          "".join(card(x, "") for x in mods), SUPPORT_EMAIL, SUPPORT_EMAIL, VENDOR_URL)
     body += SEARCH_JS
     title = "Tamadoo Odoo Apps: POS, Sales, Inventory, Accounting, HR | Odoo 16-20"
     description = meta_desc("%d Odoo add-ons by Tamadoo for Point of Sale, Sales, Inventory, Accounting, "
-                            "HR & Payroll and Website. Odoo 16 to 20, made in Indonesia, %d free apps." % (len(mods), free))
+                            "HR & Payroll and Website. Odoo 16 to 20, made in Indonesia, %d free apps."
+                            % (len(ctx["modules"]), free))
     jsonld = {"@context": "https://schema.org", "@type": "Organization", "name": "Tamadoo",
               "url": ctx["site_url"], "email": SUPPORT_EMAIL,
               "description": "Odoo add-on modules made in Indonesia."}
@@ -827,16 +1050,22 @@ def build_home(ctx):
 
 def build_category(ctx, key):
     _, name, desc = CAT_BY_KEY[key]
-    mods = [x for x in ctx["modules"] if x["cat"] == key]
+    mods = [x for x in ctx["modules"] if x["cat"] == key and not x["base"]]
     if not mods:
         return None
     free = sum(1 for x in mods if x["price_value"] == 0)
+    packs = sum(len(x["packs"]) for x in mods)
+    packs_note = ""
+    if packs:
+        packs_note = (' Add-on packs are listed on the page of their module and under '
+                      '<a href="../../designs/">Designs</a>.')
     body = (
         '<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; '
         '<span>%s</span></nav>'
-        '<header class="cat-head"><h1>%s apps for Odoo</h1><p class="lead">%s %d apps, %d free, for Odoo 16 to 20.</p></header>'
+        '<header class="cat-head"><h1>%s apps for Odoo</h1><p class="lead">%s %d apps%s, %d free, for Odoo 16 to 20.%s</p></header>'
         '<ul class="cards">%s</ul></div>'
-    ) % (esc(name), esc(name), esc(desc), len(mods), free, "".join(card(x, "../../") for x in mods))
+    ) % (esc(name), esc(name), esc(desc), len(mods), " and %s" % count_packs(packs) if packs else "", free,
+         packs_note, "".join(card(x, "../../") for x in mods))
     title = "%s Apps for Odoo 16-20 | Tamadoo" % name
     names = ", ".join(x["short"] for x in mods[:6])
     description = meta_desc("%s %s and more." % (desc, names))
@@ -855,8 +1084,21 @@ def collection_mods(ctx, key):
     if key == "videos":
         return [x for x in mods if isinstance(ctx["videos"].get(x["module"]), dict)]
     if key == "designs":
-        return [y for x in mods if x["packs"] for y in [x] + x["packs"]]
+        bases = [x for x in mods if x["packs"]]
+        bases.sort(key=lambda x: DESIGN_ORDER.index(x["module"]) if x["module"] in DESIGN_ORDER else len(DESIGN_ORDER))
+        return [y for x in bases for y in [x] + x["packs"]]
     return [x for f in INDONESIA for x in mods if x["module"] == f]
+
+
+def pack_links(mod, root):
+    """Text links to the packs of a module: "Pack 1: Split, Spine, Baseline"."""
+    out = []
+    for y in mod["packs"]:
+        label = "Pack %s" % PACK_RE.search(y["module"]).group(1)
+        tagline = y["name"][len(y["short"]):].lstrip(" -–—") if y["name"].startswith(y["short"]) else ""
+        out.append('<li><a href="%smodules/%s/">%s</a></li>'
+                   % (root, y["module"], esc("%s: %s" % (label, tagline) if tagline else y["name"])))
+    return '<ul class="pack-links">%s</ul>' % "".join(out)
 
 
 def video_card(ctx, mod, root):
@@ -883,15 +1125,33 @@ def build_collection(ctx, key):
         count = "%d videos." % len(mods)
     elif key == "designs":
         bases = [x for x in mods if x["packs"]]
-        listing = "".join(
+        jump = "".join('<li><a href="#f-%s">%s</a></li>' % (x["module"], esc(x["short"])) for x in bases)
+        set_line = ""
+        if ctx.get("doc_set"):
+            set_line = ('<p>For a company in Indonesia, <a href="../%s">%s</a> shows how the invoice designs, '
+                        'kwitansi and HR letters work with terbilang and Roman-month numbers.</p>'
+                        % (DOC_SET["rel"], esc(DOC_SET["name"])))
+        listing = (
+            '<nav class="jump" aria-label="Design modules"><ul>%s</ul></nav>'
+            '<section class="how" aria-labelledby="how"><h2 id="how">How add-on packs work</h2><ul>'
+            '<li>A module in this list works on its own and brings its first set of designs.</li>'
+            '<li>An add-on pack is a separate module on the Odoo Apps Store. It needs its module installed '
+            'and puts three more designs, or letters, in the same list you already choose from.</li>'
+            '<li>Packs do not depend on each other: install one, several or none.</li>'
+            '</ul>%s</section>' % (jump, set_line)
+        ) + "".join(
             '<section class="family" aria-labelledby="f-%s"><h2 id="f-%s"><a href="../modules/%s/">%s</a></h2>'
             '<p>%s</p><ul class="cards">%s</ul></section>'
             % (x["module"], x["module"], x["module"], esc(x["short"]), esc(x["summary"]),
-               "".join(card(y, "../") for y in [x] + x["packs"])) for x in bases)
+               "".join(card(y, "../", packs=False) for y in [x] + x["packs"])) for x in bases)
         count = "%d modules and %d add-on packs." % (len(bases), len(mods) - len(bases))
     else:
         listing = '<ul class="cards">%s</ul>' % "".join(card(x, "../") for x in mods)
         count = "%d apps." % len(mods)
+        if key == "indonesia" and ctx.get("doc_set"):
+            listing = ('<p class="pack-of"><a href="documents/">%s</a>: how the invoice designs, terbilang, '
+                       'Roman-month numbers, kwitansi and HR letters work together as one set.</p>'
+                       % esc(DOC_SET["name"])) + listing
     body = (
         '<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> &rsaquo; '
         '<span>%s</span></nav>'
@@ -905,6 +1165,78 @@ def build_collection(ctx, key):
                                    "url": ctx["site_url"] + "modules/%s/" % x["module"], "name": x["name"]}
                                   for i, x in enumerate(mods)]}
     return rel, page(ctx, rel, title, meta_desc(desc), body, og_image=ctx["og_default"], jsonld=jsonld)
+
+
+def set_modules(mods):
+    """Modules of DOC_SET to show: every module of a part whose first module has a store listing."""
+    by_name = {x["module"]: x for x in mods}
+    shown = []
+    for part in DOC_SET["parts"]:
+        lead = by_name.get(part["modules"][0])
+        if lead and lead["listed"]:
+            shown += [by_name[m] for m in part["modules"] if m in by_name and by_name[m]["listed"]]
+    return shown
+
+
+def build_doc_set(ctx, repo):
+    shown = {x["module"]: x for x in ctx["doc_set"]}
+    if not shown:
+        return None
+    rel = DOC_SET["rel"]
+    root = "../" * rel.count("/")
+    images = ctx["images"]
+    flow = "".join("<li>%s</li>" % text for needs, text in DOC_SET["flow"] if all(m in shown for m in needs))
+    parts, jump = [], []
+    for part in DOC_SET["parts"]:
+        mods = [shown[m] for m in part["modules"] if m in shown]
+        if not mods or mods[0]["module"] != part["modules"][0]:
+            continue
+        figure = ""
+        owner, end = part["shot"]
+        desc_dir = "%s/static/description/" % owner
+        tree = shown[owner]["tree"] if owner in shown else {}
+        paths = [p for p in sorted(tree) if p.startswith(desc_dir)
+                 and re.fullmatch(r"(v\d+_)?%s\.(png|jpg|jpeg|webp)" % re.escape(end), os.path.basename(p))]
+        if paths:
+            src, w, h = images.first.get((owner, paths[0])) or images.put(owner, paths[0], tree[paths[0]], "shot")
+            figure = ('<figure><a href="%smodules/%s/"><img src="%s%s" alt="%s"%s loading="lazy" decoding="async"></a>'
+                      '<figcaption>From the store listing of %s.</figcaption></figure>'
+                      % (root, owner, root, esc(src), esc(part["alt"]),
+                         ' width="%d" height="%d"' % (w, h) if w else "", esc(shown[owner]["short"])))
+        else:
+            print("WARN set page: no screenshot *%s for %s" % (end, owner), file=sys.stderr)
+        packs = ""
+        if mods[0]["packs"] and part.get("packs_text"):
+            packs = "<p>%s</p>%s" % (part["packs_text"], pack_links(mods[0], root))
+        jump.append('<li><a href="#%s">%s</a></li>' % (part["id"], esc(part["title"])))
+        parts.append(
+            '<section class="set-part" aria-labelledby="%s"><h2 id="%s">%s</h2>%s%s%s'
+            '<ul class="cards">%s</ul></section>'
+            % (part["id"], part["id"], esc(part["title"]), "".join("<p>%s</p>" % t for t in part["text"]),
+               figure, packs, "".join(card(x, root) for x in mods)))
+    body = (
+        '<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Home</a> &rsaquo; '
+        '<a href="../">Indonesia</a> &rsaquo; <span>%s</span></nav>'
+        '<header class="cat-head"><h1>%s</h1><p class="lead">%s</p></header>'
+        '<nav class="jump" aria-label="Parts of the set"><ul>%s</ul></nav>'
+        '<section class="how" aria-labelledby="flow"><h2 id="flow">%s</h2><ol>%s</ol><p>%s</p></section>'
+        '%s'
+        '<section class="set-more" aria-labelledby="more"><h2 id="more">More for Indonesia, more designs</h2>'
+        '<p>Payroll with PPh 21 and BPJS, statutory leave, bank statement import and QRIS at the Point of Sale '
+        'are on the <a href="../">Indonesia</a> page. Designs for e-mails, the login page, product labels, '
+        'certificates and employee ID cards are under <a href="%sdesigns/">Designs</a>.</p>'
+        '<p>A document your company needs that is not here? Write to <a href="mailto:%s">%s</a>.</p></section>'
+        '</div>'
+    ) % (root, esc(DOC_SET["name"]), esc(DOC_SET["h1"]), esc(DOC_SET["lead"]), "".join(jump),
+         esc(DOC_SET["flow_title"]), flow, esc(DOC_SET["flow_note"]), "".join(parts), root,
+         SUPPORT_EMAIL, SUPPORT_EMAIL)
+    title = "%s: invoice designs, terbilang, kwitansi, HR letters | Tamadoo" % DOC_SET["h1"]
+    listed = list(shown.values())
+    jsonld = {"@context": "https://schema.org", "@type": "ItemList", "name": DOC_SET["h1"],
+              "itemListElement": [{"@type": "ListItem", "position": i + 1,
+                                   "url": ctx["site_url"] + "modules/%s/" % x["module"], "name": x["name"]}
+                                  for i, x in enumerate(listed)]}
+    return rel, page(ctx, rel, title, meta_desc(DOC_SET["desc"]), body, og_image=ctx["og_default"], jsonld=jsonld)
 
 
 def build_404(ctx):
@@ -960,7 +1292,7 @@ def main():
     if any(isinstance(v, dict) for v in videos.values()):
         shutil.copytree(video_dir, os.path.join(out, "videos"))
     images = ImageStore(repo, out)
-    raw = collect(repo, status)
+    raw, trees = collect(repo, status)
     mods = []
     for r in raw:
         man = r["manifest"]
@@ -1018,7 +1350,8 @@ def main():
         for x in mods:
             x["share"] = x["card"] = x["share"] or mods[0]["share"]
     link_packs(mods)
-    ctx = {"site_url": site_url, "modules": mods, "videos": videos, "og_default": og_default, "og_size": og_size}
+    ctx = {"site_url": site_url, "modules": mods, "videos": videos, "og_default": og_default, "og_size": og_size,
+           "trees": trees, "images": images, "doc_set": set_modules(mods)}
 
     pages = {}
     for mod in mods:
@@ -1032,6 +1365,9 @@ def main():
         res = build_collection(ctx, k)
         if res:
             pages[res[0]] = res[1]
+    res = build_doc_set(ctx, repo)
+    if res:
+        pages[res[0]] = res[1]
     rel, text = build_home(ctx)
     pages[rel] = text
     for rel, text in pages.items():
@@ -1054,6 +1390,8 @@ def main():
     with open(os.path.join(out, "robots.txt"), "w") as f:
         f.write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % site_url)
 
+    print("listing texts made version-neutral: %d in %d modules"
+          % (sum(x.get("neutral", 0) for x in mods), sum(1 for x in mods if x.get("neutral"))))
     dropped = sum(len(x.get("dropped_images", [])) for x in mods)
     no_btn = sum(len(x["series"]) - len(x["listed"]) for x in mods)
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out) for f in fs)
