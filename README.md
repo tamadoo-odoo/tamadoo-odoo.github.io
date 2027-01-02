@@ -36,8 +36,11 @@ python3 generator/check_site.py
   and add `"tamadoo_<module>": {"file": "<module>.mp4", "poster": "<module>.jpg", "seconds": 42.7,
   "date": "YYYY-MM-DD"}` to `generator/videos.json`. The build copies `generator/videos/` to `docs/videos/`
   and shows a `<video>` player near the top of the module page.
-- Collection pages `free/`, `videos/` and `indonesia/` are built from `COLLECTIONS` (and the `INDONESIA` list) at the
+- Collection pages `free/`, `videos/`, `indonesia/` and `designs/` are built from `COLLECTIONS` (and the `INDONESIA` list) at the
   top of `generator/build.py`; free apps and apps with a video are picked up automatically.
+- Add-on packs: a module named `<something>_pack_<N>` whose manifest `depends` on another module of the
+  store repository is shown as a pack of that module. Its page links to the base module, the base module page
+  lists its packs, and `designs/` groups every module that has packs with those packs. Nothing is listed by hand.
 - Featured apps and category mapping are at the top of `generator/build.py`; styles are in
   `generator/site.css` (copied to `docs/assets/site.css`).
 

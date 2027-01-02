@@ -78,7 +78,29 @@ COLLECTIONS = [
      "document numbers, bank statement (mutasi rekening) import for BCA, Mandiri, BRI, BNI and "
      "CIMB Niaga, QRIS at the Point of Sale, statutory leave with cuti bersama, and payroll with "
      "PPh 21 and BPJS."),
+    ("designs", "Designs", "Design modules for Odoo",
+     "Ready-made designs for what Odoo prints, sends and shows: invoice and quotation PDFs, "
+     "e-mails, the login page, product labels, certificates, kwitansi, Indonesian HR letters and "
+     "employee ID cards. Each module below brings its own designs; an add-on pack puts three more "
+     "in the same list and needs its module installed."),
 ]
+
+PACK_RE = re.compile(r"_pack_(\d+)$")
+
+
+def link_packs(mods):
+    """A module named *_pack_N that depends on another module of the site is a pack of that module."""
+    by_name = {x["module"]: x for x in mods}
+    for x in mods:
+        x["base"], x["packs"] = None, []
+    for x in mods:
+        if PACK_RE.search(x["module"]):
+            base = next((by_name[d] for d in x["manifest"].get("depends", []) if d in by_name), None)
+            if base is not None:
+                x["base"] = base
+                base["packs"].append(x)
+    for x in mods:
+        x["packs"].sort(key=lambda y: int(PACK_RE.search(y["module"]).group(1)))
 
 
 def category_key(odoo_category):
@@ -660,9 +682,24 @@ def build_module_page(ctx, mod, images, repo):
             'allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div></section>'
             % (video, esc(mod["name"])))
 
-    related = [x for x in ctx["modules"] if x["cat"] == mod["cat"] and x["module"] != m][:4]
+    related = [x for x in ctx["modules"] if x["cat"] == mod["cat"] and x["module"] != m and not x["base"]][:4]
     related_html = ""
-    if related:
+    base = mod["base"]
+    base_note = packs_html = ""
+    if base:
+        base_note = ('<p class="pack-of">Add-on pack for <a href="../%s/">%s</a>. '
+                     'That module must be installed first.</p>' % (base["module"], esc(base["short"])))
+        family = [base] + [x for x in base["packs"] if x is not mod]
+        related_html = ('<section class="related"><h2>%s and its other packs</h2><ul class="cards">%s</ul>'
+                        '<p><a href="../../designs/">All design modules and packs &rarr;</a></p></section>'
+                        % (esc(base["short"]), "".join(card(x, "../../") for x in family)))
+    elif mod["packs"]:
+        packs_html = ('<section class="packs"><h2>Add-on packs for %s</h2>'
+                      '<p>Each pack is a separate module on the Odoo Apps Store and needs %s installed.</p>'
+                      '<ul class="cards">%s</ul>'
+                      '<p><a href="../../designs/">All design modules and packs &rarr;</a></p></section>'
+                      % (esc(mod["short"]), esc(mod["short"]), "".join(card(x, "../../") for x in mod["packs"])))
+    if related and not base:
         related_html = ('<section class="related"><h2>More %s apps</h2><ul class="cards">%s</ul>'
                         '<p><a href="../../category/%s/">All %s apps &rarr;</a></p></section>'
                         % (esc(mod["cat_name"]), "".join(card(x, "../../") for x in related),
@@ -673,8 +710,10 @@ def build_module_page(ctx, mod, images, repo):
         mod["summary"].rstrip("."), mod["cat_name"], mod["versions"],
         "free" if mod["price_value"] == 0 else mod["price"]))
     crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; '
-              '<a href="../../category/%s/">%s</a> &rsaquo; <span>%s</span></nav>'
-              % (mod["cat"], esc(mod["cat_name"]), esc(mod["short"])))
+              '<a href="../../category/%s/">%s</a> &rsaquo; %s</nav>'
+              % (mod["cat"], esc(mod["cat_name"]),
+                 ('<a href="../%s/">%s</a> &rsaquo; ' % (base["module"], esc(base["short"])) if base else "")
+                 + "<span>%s</span>" % esc(mod["short"])))
     vers_chips = "".join('<li>%s</li>' % s for s in sorted(mod["series"], key=float))
     body = (
         '<div class="wrap">%s'
@@ -682,7 +721,7 @@ def build_module_page(ctx, mod, images, repo):
         '<header class="module-head">'
         '<div class="module-intro">'
         '<h1>%s</h1>'
-        '<p class="lead">%s</p>'
+        '<p class="lead">%s</p>%s'
         '<dl class="facts"><div><dt>Price</dt><dd class="price-big">%s</dd></div>'
         '<div><dt>Odoo versions</dt><dd><ul class="chips">%s</ul></dd></div>'
         '<div class="wide"><dt>Technical name</dt><dd><code>%s</code></dd></div>'
@@ -695,14 +734,14 @@ def build_module_page(ctx, mod, images, repo):
         '<section class="desc" aria-label="Module description">'
         '<p class="note">Text and screenshots below are from the Odoo %s version of this module.</p>'
         '%s'
-        '</section>'
+        '</section>%s'
         '<section class="cta"><h2>Get %s</h2>%s'
         '<p>Questions before buying? Write to <a href="mailto:%s">%s</a>.</p></section>'
         '</article>%s</div>'
-    ) % (crumbs, esc(mod["name"]), esc(mod["summary"]), esc(mod["price"]), vers_chips, esc(m),
+    ) % (crumbs, esc(mod["name"]), esc(mod["summary"]), base_note, esc(mod["price"]), vers_chips, esc(m),
          esc(mod["license"]), store_buttons(mod), esc(mod["share"]), esc(mod["short"]),
          mod["share_size"][0], mod["share_size"][1], video_html,
-         mod["source"], body_html, esc(mod["short"]), store_buttons(mod), SUPPORT_EMAIL, SUPPORT_EMAIL,
+         mod["source"], body_html, packs_html, esc(mod["short"]), store_buttons(mod), SUPPORT_EMAIL, SUPPORT_EMAIL,
          related_html)
     rel = "modules/%s/" % m
     return rel, page(ctx, rel, title, description, body, og_image=mod["share"], jsonld=jsonld_app(ctx, mod))
@@ -815,6 +854,8 @@ def collection_mods(ctx, key):
         return [x for x in mods if x["price_value"] == 0]
     if key == "videos":
         return [x for x in mods if isinstance(ctx["videos"].get(x["module"]), dict)]
+    if key == "designs":
+        return [y for x in mods if x["packs"] for y in [x] + x["packs"]]
     return [x for f in INDONESIA for x in mods if x["module"] == f]
 
 
@@ -838,17 +879,25 @@ def build_collection(ctx, key):
     if not mods:
         return None
     if key == "videos":
-        cards = "".join(video_card(ctx, x, "../") for x in mods)
+        listing = '<ul class="cards">%s</ul>' % "".join(video_card(ctx, x, "../") for x in mods)
         count = "%d videos." % len(mods)
+    elif key == "designs":
+        bases = [x for x in mods if x["packs"]]
+        listing = "".join(
+            '<section class="family" aria-labelledby="f-%s"><h2 id="f-%s"><a href="../modules/%s/">%s</a></h2>'
+            '<p>%s</p><ul class="cards">%s</ul></section>'
+            % (x["module"], x["module"], x["module"], esc(x["short"]), esc(x["summary"]),
+               "".join(card(y, "../") for y in [x] + x["packs"])) for x in bases)
+        count = "%d modules and %d add-on packs." % (len(bases), len(mods) - len(bases))
     else:
-        cards = "".join(card(x, "../") for x in mods)
+        listing = '<ul class="cards">%s</ul>' % "".join(card(x, "../") for x in mods)
         count = "%d apps." % len(mods)
     body = (
         '<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> &rsaquo; '
         '<span>%s</span></nav>'
         '<header class="cat-head"><h1>%s</h1><p class="lead">%s %s</p></header>'
-        '<ul class="cards">%s</ul></div>'
-    ) % (esc(name), esc(h1), esc(desc), count, cards)
+        '%s</div>'
+    ) % (esc(name), esc(h1), esc(desc), count, listing)
     title = "%s, Odoo 16-20 | Tamadoo" % h1
     rel = "%s/" % key
     jsonld = {"@context": "https://schema.org", "@type": "ItemList", "name": h1,
@@ -968,6 +1017,7 @@ def main():
     else:
         for x in mods:
             x["share"] = x["card"] = x["share"] or mods[0]["share"]
+    link_packs(mods)
     ctx = {"site_url": site_url, "modules": mods, "videos": videos, "og_default": og_default, "og_size": og_size}
 
     pages = {}
